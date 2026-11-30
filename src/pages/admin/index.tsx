@@ -3,7 +3,7 @@ import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Users, Radio, Mic, Settings, Ticket } from "lucide-react";
+import { Users, Radio, Mic, Settings, Ticket, Video } from "lucide-react";
 import Link from "next/link";
 
 export default function AdminDashboard() {
@@ -93,6 +93,21 @@ export default function AdminDashboard() {
                   <CardContent>
                     <Link href="/admin/shows">
                       <Button className="w-full">Manage Shows</Button>
+                    </Link>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <Video className="w-8 h-8 mb-2 text-primary" />
+                    <CardTitle>Video Chat</CardTitle>
+                    <CardDescription>
+                      Host and invite artists to a live VDO.Ninja video chat
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Link href="/admin/video">
+                      <Button className="w-full">Open Host Tools</Button>
                     </Link>
                   </CardContent>
                 </Card>
