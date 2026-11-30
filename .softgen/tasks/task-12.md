@@ -1,6 +1,6 @@
 ---
 title: Video Chat Host Tools (VDO.Ninja)
-status: in_progress
+status: done
 priority: high
 type: feature
 tags: [video, admin, vdo-ninja]
@@ -22,14 +22,14 @@ VDO.Ninja link shapes to generate:
 No database table needed — this is a stateless link-generation tool (room/episode/guest list live in page state only, not persisted).
 
 ## Checklist
-- [ ] Create src/lib/vdoNinja.ts: slugify + buildHostLink / buildGuestLink / buildDirectorLink helpers
-- [ ] Create src/pages/admin/video.tsx (admin-protected page):
+- [x] Create src/lib/vdoNinja.ts: slugify + buildHostLink / buildGuestLink / buildDirectorLink helpers
+- [x] Create src/pages/admin/video.tsx (admin-protected page):
   - Room Setup card: room name input (default "GolfMusic"), episode input (default today's episode label)
   - Your Host Link card: generated broadcast link, copy button, "Open & Go Live" button (new tab)
   - Guest Invite Links card: add guest by name, generates unique invite link per guest, list with copy/open/remove per row
   - Director / Mixer View card: embedded iframe of the director monitor link so the DJ can watch all joined feeds without leaving the page
-- [ ] Add "Video Chat" nav card into src/pages/admin/index.tsx dashboard (admin-only, matches existing card styling)
-- [ ] Copy actions show toast confirmation
+- [x] Add "Video Chat" nav card into src/pages/admin/index.tsx dashboard (admin-only, matches existing card styling)
+- [x] Copy actions show toast confirmation
 
 ## Acceptance
 - Admin can set a room/episode and get a working host broadcast link in one click.
