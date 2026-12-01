@@ -275,14 +275,14 @@ export function VibezPanel({
   return (
     <div className={className}>
       <div className="rounded-xl border border-border bg-card overflow-hidden">
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-border/60">
-          <img
-            src="/OTWBlack.svg"
-            alt="OTW Radio"
-            className="h-6 w-auto object-contain shrink-0"
-          />
-          <div className="flex flex-col min-w-0 flex-1 gap-1">
+        <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border/60">
+          <div className="flex flex-col gap-1 min-w-0 flex-1">
             <div className="flex items-center gap-2 min-w-0">
+              <img
+                src="/OTWBlack.svg"
+                alt="OTW Radio"
+                className="h-6 w-auto object-contain shrink-0"
+              />
               <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
                 {liveStatus.isLive ? "Live" : "On Air"}
               </span>
@@ -293,16 +293,18 @@ export function VibezPanel({
               {track?.title ? ` - ${track.title}` : ""}
             </span>
           </div>
-          <span className="font-mono text-muted text-[11px] sm:text-sm shrink-0 whitespace-nowrap">
-            {data.listeners.toLocaleString()} listening
-          </span>
-          {onTogglePlay && (
-            <PlayButton
-              state={isLoadingAudio ? "loading" : isPlaying ? "playing" : "stopped"}
-              onClick={onTogglePlay}
-              disabled={playDisabled}
-            />
-          )}
+          <div className="flex flex-col items-center gap-1 shrink-0">
+            {onTogglePlay && (
+              <PlayButton
+                state={isLoadingAudio ? "loading" : isPlaying ? "playing" : "stopped"}
+                onClick={onTogglePlay}
+                disabled={playDisabled}
+              />
+            )}
+            <span className="font-mono text-muted text-[10px] sm:text-xs whitespace-nowrap">
+              {data.listeners.toLocaleString()} listening
+            </span>
+          </div>
         </div>
 
         <div className="p-4 space-y-4">
