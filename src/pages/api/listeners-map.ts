@@ -130,6 +130,8 @@ async function publicListenerCount(): Promise<number> {
   }
 }
 
+export { publicListenerCount };
+
 export default async function handler(req: NextApiRequest, res: NextApiResponse<ListenersMapResponse | { error: string }>) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
 
