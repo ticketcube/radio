@@ -1,5 +1,6 @@
 import { VibezMap } from "@/components/vibez/VibezMap";
 import type { VibezCity } from "@/components/vibez/VibezMap";
+import { VibezButtons } from "@/components/vibez/VibezButtons";
 
 const MOOD_COLORS = {
   cozy: "hsl(330 70% 60%)",
@@ -42,6 +43,16 @@ export default function VibezMapTest() {
         <p className="text-sm text-muted font-mono">stage — 1200px wide, with venue</p>
         <div className="w-[1200px] max-w-full bg-accent rounded-lg p-3">
           <VibezMap size="stage" cities={SAMPLE_CITIES} venue={VENUE} />
+        </div>
+      </section>
+
+      <section className="space-y-2">
+        <p className="text-sm text-muted font-mono">VibezButtons — Task 3 visual check</p>
+        <div className="w-[440px] max-w-full bg-card rounded-lg p-3">
+          <VibezButtons
+            nowPlaying={{ title: "Test Track", artist: "Test Artist" }}
+            totals={{ cozy: 9, party: 18, reflection: 1, focus: 5 }}
+          />
         </div>
       </section>
     </div>
