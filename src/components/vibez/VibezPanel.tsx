@@ -5,7 +5,6 @@ import type { VibezCity, VibezVenue } from "@/components/vibez/VibezMap";
 import { VibezButtons } from "@/components/vibez/VibezButtons";
 import type { VibeCategory } from "@/components/vibez/VibezButtons";
 import { MoodSplitBar } from "@/components/vibez/MoodSplitBar";
-import { VibezMiniSummary } from "@/components/vibez/VibezMiniSummary";
 import { moodHsl } from "@/lib/moodColor";
 
 type MoodKey = "cozy" | "party" | "reflection" | "focus";
@@ -38,6 +37,7 @@ interface VibezMapApiResponse {
 interface VibezPanelProps {
   nowPlaying?: { title: string; artist: string; id?: string };
   myCity?: string;
+  stationTitle?: string;
   forceSize?: "mini" | "card" | "stage";
   className?: string;
 }
@@ -58,7 +58,7 @@ function moodColorFor(mood: MoodKey, vibes: VibeCategory[], alpha?: number): str
   return moodHsl(match.color_hsl, alpha);
 }
 
-export function VibezPanel({ nowPlaying, myCity, forceSize, className }: VibezPanelProps) {
+export function VibezPanel({ nowPlaying, myCity, stationTitle = "OTW Playlist", forceSize, className }: VibezPanelProps) {
   const [supabase] = useState(() => createClient());
   const [data, setData] = useState<VibezMapApiResponse | null>(null);
   const [vibes, setVibes] = useState<VibeCategory[]>([]);
@@ -172,46 +172,23 @@ export function VibezPanel({ nowPlaying, myCity, forceSize, className }: VibezPa
     })),
   ];
 
-  const leadMood = (Object.keys(data.totals) as MoodKey[]).reduce(
-    (best, k) => (data.totals[k] > data.totals[best] ? k : best),
-    "cozy" as MoodKey
-  );
-  const leadVibe = vibes.find((v) => v.category_name === leadMood);
-  const cityCount = data.now.length + data.today.length;
-
   return (
     <div className={className}>
       <div className="rounded-xl border border-border bg-card overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 border-b border-border/60">
           <div className="flex items-center gap-2 min-w-0">
-            {data.live && (
-              <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
-                Live
-              </span>
-            )}
+            <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
+              {data.live ? "Live" : "On Air"}
+            </span>
             <span className="font-sans font-semibold text-foreground text-base truncate">
-              {data.live ? data.live.venue : "Vibez map"}
+              {data.live ? data.live.venue : stationTitle}
             </span>
           </div>
           <span className="font-mono text-muted text-sm shrink-0">{data.listeners.toLocaleString()} listening</span>
         </div>
 
         <div className="p-4 space-y-4">
-          {size === "mini" ? (
-            <div className="flex items-center gap-4">
-              <div className="w-[45%] shrink-0">
-                <VibezMap size="mini" cities={cities} venue={venue} />
-              </div>
-              <VibezMiniSummary
-                leadEmoji={leadVibe?.emoji ?? "\u{1F525}"}
-                leadLabel={leadVibe?.label ?? "Party"}
-                listeners={data.listeners}
-                cityCount={cityCount}
-              />
-            </div>
-          ) : (
-            <VibezMap size={size} cities={cities} venue={venue} />
-          )}
+          <VibezMap size={size} cities={cities} venue={venue} />
 
           <MoodSplitBar vibes={vibes} counts={data.totals} />
 
