@@ -132,6 +132,22 @@ async function publicListenerCount(): Promise<number> {
 
 export { publicListenerCount };
 
+export async function fetchStationListeners(): Promise<AzuraListener[] | null> {
+  if (!API_KEY) return null;
+  try {
+    const r = await fetch(`${BASE_URL}/api/station/${STATION}/listeners`, {
+      headers: { Accept: "application/json", "X-API-Key": API_KEY },
+    });
+    if (!r.ok) return null;
+    const data = await r.json();
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return null;
+  }
+}
+
+export type { AzuraListener };
+
 export default async function handler(req: NextApiRequest, res: NextApiResponse<ListenersMapResponse | { error: string }>) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
 
