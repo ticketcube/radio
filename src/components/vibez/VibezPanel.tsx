@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Play, Pause } from "lucide-react";
 import { createClient } from "@/integrations/supabase/client";
 import { VibezMap } from "@/components/vibez/VibezMap";
 import type { VibezCity, VibezVenue } from "@/components/vibez/VibezMap";
@@ -36,13 +37,17 @@ interface VibezMapApiResponse {
 }
 
 interface VibezPanelProps {
-  nowPlaying?: { title: string; artist: string; id?: string };
+  nowPlaying?: { title: string; artist: string; id?: string; art?: string };
   isLive?: boolean;
   liveTitle?: string;
   myCity?: string;
   stationTitle?: string;
   forceSize?: "mini" | "card" | "stage" | "auto";
   className?: string;
+  isPlaying?: boolean;
+  onTogglePlay?: () => void;
+  playDisabled?: boolean;
+  loadError?: boolean;
 }
 
 const CATEGORIES_CACHE_KEY = "otw_vibez_meta";
@@ -61,23 +66,6 @@ function moodColorFor(mood: MoodKey | null, vibes: VibeCategory[], alpha?: numbe
   return moodHsl(match.color_hsl, alpha);
 }
 
-function GlobeFlash({ color, onDone }: { color: string; onDone: () => void }) {
-  const [faded, setFaded] = useState(false);
-
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => setFaded(true));
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  return (
-    <div
-      className="absolute inset-0 pointer-events-none transition-opacity duration-[900ms] ease-out z-10"
-      style={{ backgroundColor: color, opacity: faded ? 0 : 0.5 }}
-      onTransitionEnd={onDone}
-    />
-  );
-}
-
 export function VibezPanel({
   nowPlaying,
   isLive: isLiveProp,
@@ -86,6 +74,10 @@ export function VibezPanel({
   stationTitle = "OTW Playlist",
   forceSize = "auto",
   className,
+  isPlaying = false,
+  onTogglePlay,
+  playDisabled = false,
+  loadError = false,
 }: VibezPanelProps) {
   const [supabase] = useState(() => createClient());
   const [data, setData] = useState<VibezMapApiResponse | null>(null);
@@ -135,6 +127,10 @@ export function VibezPanel({
       clearInterval(interval);
     };
   }, [isLiveProp, liveTitleProp]);
+
+  useEffect(() => {
+    if (nowPlaying) setTrack({ title: nowPlaying.title, artist: nowPlaying.artist });
+  }, [nowPlaying]);
 
   useEffect(() => {
     if (myCityProp) {
@@ -263,9 +259,46 @@ export function VibezPanel({
     })),
   ];
 
+  const headerTitle = liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : track?.title || "OTW Radio";
+  const headerSubtitle = liveStatus.isLive ? "OnesToWatch" : track?.artist || "Live stream";
+
   return (
     <div className={className}>
       <div className="rounded-xl border border-border bg-card overflow-hidden">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-border/60">
+          <div className="w-11 h-11 rounded-lg bg-accent flex-shrink-0 overflow-hidden flex items-center justify-center">
+            {nowPlaying?.art ? (
+              <img src={nowPlaying.art} alt="" className="w-full h-full object-cover" />
+            ) : (
+              <img src="/favicon.png" alt="OTW" className="w-7 h-7 opacity-80" />
+            )}
+          </div>
+          <div className="min-w-0 flex-1">
+            {loadError ? (
+              <>
+                <div className="font-sans font-semibold text-foreground text-sm">OTW Radio</div>
+                <div className="font-mono text-muted text-xs">Connecting...</div>
+              </>
+            ) : (
+              <>
+                <div className="font-sans font-semibold text-foreground text-sm truncate">{headerTitle}</div>
+                <div className="font-mono text-muted text-xs truncate">{headerSubtitle}</div>
+              </>
+            )}
+          </div>
+          {onTogglePlay && (
+            <button
+              type="button"
+              onClick={onTogglePlay}
+              disabled={playDisabled}
+              aria-label={isPlaying ? "Pause" : "Play"}
+              className="shrink-0 w-10 h-10 rounded-lg bg-primary text-primary-foreground flex items-center justify-center transition-transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:pointer-events-none"
+            >
+              {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 ml-0.5" />}
+            </button>
+          )}
+        </div>
+
         <div className="flex items-center justify-between px-4 py-3 border-b border-border/60">
           <div className="flex items-center gap-2 min-w-0">
             <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
@@ -279,13 +312,6 @@ export function VibezPanel({
         </div>
 
         <div className="p-4 space-y-4">
-          {track?.title && (
-            <p className="font-mono text-xs text-muted truncate">
-              Now playing: <span className="text-foreground">{track.title}</span>
-              {track.artist ? ` — ${track.artist}` : ""}
-            </p>
-          )}
-
           <div className="relative -mx-4">
             <VibezMap size={size} cities={cities} venue={venue} flash={flash} />
           </div>
