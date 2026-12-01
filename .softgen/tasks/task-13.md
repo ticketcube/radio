@@ -1,6 +1,6 @@
 ---
 title: Index Page Player Componentization
-status: in_progress
+status: done
 priority: high
 type: chore
 tags: [refactor, player, index]
