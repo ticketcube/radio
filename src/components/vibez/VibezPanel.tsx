@@ -281,12 +281,14 @@ export function VibezPanel({
             alt="OTW Radio"
             className="h-9 w-9 rounded-full object-cover shrink-0"
           />
-          <div className="flex items-center gap-2 min-w-0 flex-1">
-            <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
-              {liveStatus.isLive ? "Live" : "On Air"}
-            </span>
-            {isPlaying && <EqualizerBars />}
-            <span className="font-sans font-semibold text-foreground text-base truncate">
+          <div className="flex flex-col min-w-0 flex-1 gap-1">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
+                {liveStatus.isLive ? "Live" : "On Air"}
+              </span>
+              {isPlaying && <EqualizerBars />}
+            </div>
+            <span className="font-sans font-semibold text-foreground text-base truncate text-left">
               {liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : stationTitle}
             </span>
           </div>
