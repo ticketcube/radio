@@ -2,8 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { Play, Pause } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/router";
-import { ListenerMap } from "@/components/ListenerMap";
-import { VibeCheckBar } from "@/components/VibeCheckBar";
+import { VibezPanel } from "@/components/vibez/VibezPanel";
 
 interface NowPlaying {
   now_playing: {
@@ -39,10 +38,9 @@ export default function EmbedPlayer() {
   const bannerLink = safeUrl(router.query.link);
   const [nowPlaying, setNowPlaying] = useState<NowPlaying | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(80);
+  const [isMuted, setIsMuted] = useState(false);
   const [loadError, setLoadError] = useState(false);
-  const [flashColor, setFlashColor] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -126,12 +124,6 @@ export default function EmbedPlayer() {
     }
   };
 
-  const handleVibeSubmit = (vibe: string, color: string) => {
-    // Trigger map flash
-    setFlashColor(color);
-    setTimeout(() => setFlashColor(null), 100); // Reset trigger
-  };
-
   const song = nowPlaying?.now_playing.song;
   const isLive = nowPlaying?.live?.is_live ?? false;
   const streamerName = nowPlaying?.live?.streamer_name;
@@ -151,7 +143,6 @@ export default function EmbedPlayer() {
           </div>
         )}
 
-        {/* Audio Player */}
         <div className="flex items-center gap-4 bg-accent rounded-lg p-4">
           <div className="w-16 h-16 rounded bg-muted flex-shrink-0 overflow-hidden">
             {song?.art ? (
@@ -229,18 +220,12 @@ export default function EmbedPlayer() {
           </div>
         </div>
 
-        {/* Vibe Check Bar */}
-        <VibeCheckBar 
-          nowPlaying={song ? {
-            title: song.title,
-            artist: song.artist,
-            id: undefined
-          } : undefined}
-          onVibeSubmit={handleVibeSubmit}
+        <VibezPanel
+          nowPlaying={song ? { title: song.title, artist: song.artist } : undefined}
+          isLive={isLive}
+          liveTitle={streamerName}
+          forceSize="mini"
         />
-
-        {/* Listener Map */}
-        <ListenerMap flashColor={flashColor} />
       </div>
     </div>
   );

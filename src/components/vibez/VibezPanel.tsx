@@ -41,7 +41,7 @@ interface VibezPanelProps {
   liveTitle?: string;
   myCity?: string;
   stationTitle?: string;
-  forceSize?: "mini" | "card" | "stage";
+  forceSize?: "mini" | "card" | "stage" | "auto";
   className?: string;
 }
 
@@ -84,7 +84,7 @@ export function VibezPanel({
   liveTitle: liveTitleProp,
   myCity: myCityProp,
   stationTitle = "OTW Playlist",
-  forceSize,
+  forceSize = "auto",
   className,
 }: VibezPanelProps) {
   const [supabase] = useState(() => createClient());
@@ -236,7 +236,8 @@ export function VibezPanel({
 
   if (!vibesLoaded || !vibesEnabled || !data || !liveStatus) return null;
 
-  const size = forceSize ?? (liveStatus.isLive ? "stage" : data.listeners < 30 ? "mini" : "card");
+  const size =
+    forceSize === "auto" ? (liveStatus.isLive ? "stage" : data.listeners < 30 ? "mini" : "card") : forceSize;
 
   const venue: VibezVenue | undefined = data.live
     ? { lat: data.live.lat, lng: data.live.lng, name: data.live.venue }

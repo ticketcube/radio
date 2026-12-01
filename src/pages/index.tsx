@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useRouter } from "next/router";
 import { useNowPlaying } from "@/hooks/useNowPlaying";
 import { useAudioPlayback } from "@/hooks/useAudioPlayback";
@@ -6,8 +5,7 @@ import { useCompactLayout } from "@/hooks/useCompactLayout";
 import { useIframeAutoResize } from "@/hooks/useIframeAutoResize";
 import { SponsorBanner } from "@/components/player/SponsorBanner";
 import { NowPlayingCard } from "@/components/player/NowPlayingCard";
-import { ListenerMap } from "@/components/ListenerMap";
-import { VibeCheckBar } from "@/components/VibeCheckBar";
+import { VibezPanel } from "@/components/vibez/VibezPanel";
 
 function safeUrl(value: string | string[] | undefined): string | null {
     if (typeof value !== "string") return null;
@@ -27,14 +25,8 @@ export default function Home() {
     const { nowPlaying, loadError } = useNowPlaying();
     const { isPlaying, togglePlay } = useAudioPlayback(nowPlaying?.station.listen_url);
     const isCompact = useCompactLayout();
-    const [flashColor, setFlashColor] = useState<string | null>(null);
 
     useIframeAutoResize();
-
-    const handleVibeSubmit = (vibe: string, color: string) => {
-        setFlashColor(color);
-        setTimeout(() => setFlashColor(null), 1100);
-    };
 
     const song = nowPlaying?.now_playing.song;
     const isLive = nowPlaying?.live?.is_live ?? false;
@@ -57,20 +49,13 @@ export default function Home() {
                         compact={isCompact}
                     />
 
-                    <div className={isCompact ? "flex-shrink-0" : ""}>
-                        <VibeCheckBar
-                            nowPlaying={song ? {
-                                title: song.title,
-                                artist: song.artist,
-                                id: undefined
-                            } : undefined}
-                            onVibeSubmit={handleVibeSubmit}
-                            compact={isCompact}
+                    <div className={isCompact ? "flex-1 min-h-0 overflow-y-auto" : ""}>
+                        <VibezPanel
+                            nowPlaying={song ? { title: song.title, artist: song.artist } : undefined}
+                            isLive={isLive}
+                            liveTitle={streamerName}
+                            forceSize={isCompact ? "mini" : "auto"}
                         />
-                    </div>
-
-                    <div className={isCompact ? "flex-1 min-h-0" : ""}>
-                        <ListenerMap flashColor={flashColor} compact={isCompact} />
                     </div>
                 </div>
             </div>
