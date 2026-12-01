@@ -1,7 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { createClient } from "@/integrations/supabase/client";
 import { findCity } from "@/lib/cities";
-import { publicListenerCount } from "@/pages/api/listeners-map";
+import { publicListenerCount, fetchStationListeners } from "@/pages/api/listeners-map";
+import type { AzuraListener } from "@/pages/api/listeners-map";
 
 const CACHE_MS = 15_000;
 const MIN_FOR_CITY = 3;
@@ -15,8 +16,9 @@ interface VibezCityOut {
   city: string;
   lat: number;
   lng: number;
-  lead: MoodKey;
+  lead: MoodKey | null;
   counts: MoodCounts;
+  listenerCount: number;
   named: boolean;
 }
 
@@ -55,14 +57,16 @@ function emptyCounts(): MoodCounts {
   return { cozy: 0, party: 0, reflection: 0, focus: 0 };
 }
 
-function leadOf(counts: MoodCounts): MoodKey {
+function leadOf(counts: MoodCounts): MoodKey | null {
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  if (total === 0) return null;
   return (Object.keys(counts) as MoodKey[]).reduce(
     (best, key) => (counts[key] > counts[best] ? key : best),
-    "party" as MoodKey
+    "cozy" as MoodKey
   );
 }
 
-function bucketByCity(rows: MoodRow[], exclude?: Set<string>): Map<string, MoodCounts> {
+function bucketMoodsByCity(rows: MoodRow[], exclude?: Set<string>): Map<string, MoodCounts> {
   const byCity = new Map<string, MoodCounts>();
   rows.forEach((row) => {
     if (!row.city || exclude?.has(row.city)) return;
@@ -70,6 +74,22 @@ function bucketByCity(rows: MoodRow[], exclude?: Set<string>): Map<string, MoodC
     const existing = byCity.get(row.city) || emptyCounts();
     if (mood in existing) existing[mood]++;
     byCity.set(row.city, existing);
+  });
+  return byCity;
+}
+
+function groupListenersByCity(listeners: AzuraListener[]): Map<string, { count: number; lat: number; lng: number }> {
+  const byCity = new Map<string, { count: number; lat: number; lng: number }>();
+  listeners.forEach((l) => {
+    const cityName = l.location?.city;
+    if (!cityName) return;
+    const coords = findCity(cityName);
+    const lat = coords?.lat ?? (typeof l.location?.lat === "number" ? l.location.lat : null);
+    const lng = coords?.lng ?? (typeof l.location?.lon === "number" ? l.location.lon : null);
+    if (lat == null || lng == null) return;
+    const existing = byCity.get(cityName) || { count: 0, lat, lng };
+    existing.count++;
+    byCity.set(cityName, existing);
   });
   return byCity;
 }
@@ -111,7 +131,7 @@ export default async function handler(
   const todaySince = new Date(Date.now() - TODAY_WINDOW_MS).toISOString();
 
   try {
-    const [nowResult, todayResult, live, listeners] = await Promise.all([
+    const [nowResult, todayResult, live, listeners, rawListeners] = await Promise.all([
       supabase
         .from("mood_changes")
         .select("city, mood_category")
@@ -129,6 +149,7 @@ export default async function handler(
         .lt("created_at", nowSince),
       getLive(supabase),
       publicListenerCount(),
+      fetchStationListeners(),
     ]);
 
     if (nowResult.error || todayResult.error) {
@@ -145,36 +166,40 @@ export default async function handler(
       if (mood in totals) totals[mood]++;
     });
 
-    const nowByCity = bucketByCity(nowRows);
+    const moodByCity = bucketMoodsByCity(nowRows);
+    const listenerByCity = rawListeners ? groupListenersByCity(rawListeners) : new Map<string, { count: number; lat: number; lng: number }>();
+
+    const cityNames = new Set<string>([...moodByCity.keys(), ...listenerByCity.keys()]);
+
     const now: VibezCityOut[] = [];
-    nowByCity.forEach((counts, city) => {
-      const coords = findCity(city);
+    cityNames.forEach((city) => {
+      const listenerBucket = listenerByCity.get(city);
+      const moodCounts = moodByCity.get(city) || emptyCounts();
+      const coords = listenerBucket || findCity(city);
       if (!coords) return;
-      const total = Object.values(counts).reduce((a, b) => a + b, 0);
+      const moodTotal = Object.values(moodCounts).reduce((a, b) => a + b, 0);
+      const listenerCount = listenerBucket?.count ?? 0;
       now.push({
         city,
         lat: coords.lat,
         lng: coords.lng,
-        lead: leadOf(counts),
-        counts,
-        named: total >= MIN_FOR_CITY,
+        lead: leadOf(moodCounts),
+        counts: moodCounts,
+        listenerCount,
+        named: Math.max(listenerCount, moodTotal) >= MIN_FOR_CITY,
       });
     });
 
     const exclude = new Set(now.map((c) => c.city));
-    const todayByCity = bucketByCity(todayRows, exclude);
+    const todayByCity = bucketMoodsByCity(todayRows, exclude);
     const today: VibezTodayOut[] = [];
     todayByCity.forEach((counts, city) => {
       const coords = findCity(city);
       if (!coords) return;
       const total = Object.values(counts).reduce((a, b) => a + b, 0);
-      today.push({
-        city,
-        lat: coords.lat,
-        lng: coords.lng,
-        lead: leadOf(counts),
-        named: total >= MIN_FOR_CITY,
-      });
+      const lead = leadOf(counts);
+      if (!lead) return;
+      today.push({ city, lat: coords.lat, lng: coords.lng, lead, named: total >= MIN_FOR_CITY });
     });
 
     const body: VibezMapResponse = { listeners, live, totals, now, today };

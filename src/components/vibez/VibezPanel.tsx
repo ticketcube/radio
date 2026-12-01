@@ -13,8 +13,9 @@ interface VibezMapApiCity {
   city: string;
   lat: number;
   lng: number;
-  lead: MoodKey;
+  lead: MoodKey | null;
   counts: Record<MoodKey, number>;
+  listenerCount: number;
   named: boolean;
 }
 
@@ -54,8 +55,8 @@ interface CategoriesCache {
   cachedAt: number;
 }
 
-function moodColorFor(mood: MoodKey, vibes: VibeCategory[], alpha?: number): string {
-  const match = vibes.find((v) => v.category_name === mood);
+function moodColorFor(mood: MoodKey | null, vibes: VibeCategory[], alpha?: number): string {
+  const match = mood ? vibes.find((v) => v.category_name === mood) : undefined;
   if (!match) return alpha !== undefined ? `hsl(0 0% 60% / ${alpha})` : "hsl(0 0% 60%)";
   return moodHsl(match.color_hsl, alpha);
 }
@@ -219,9 +220,9 @@ export function VibezPanel({
       city: c.named ? c.city : "",
       lat: c.lat,
       lng: c.lng,
-      lead: c.lead,
+      lead: (c.lead ?? "party") as MoodKey,
       color: moodColorFor(c.lead, vibes),
-      count: Object.values(c.counts).reduce((a, b) => a + b, 0),
+      count: Math.max(c.listenerCount, Object.values(c.counts).reduce((a, b) => a + b, 0)),
       named: c.named,
     })),
     ...data.today.map((c) => ({
