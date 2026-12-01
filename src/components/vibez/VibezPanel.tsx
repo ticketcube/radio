@@ -288,17 +288,7 @@ export function VibezPanel({
               </span>
               {isPlaying && <EqualizerBars />}
             </div>
-            <div className="flex items-baseline gap-2 min-w-0">
-              <span className="font-display font-semibold text-foreground text-sm sm:text-base truncate">
-                {liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : stationTitle}
-              </span>
-              {track?.title && (
-                <span className="font-sans text-muted text-xs sm:text-sm truncate">
-                  {track.title}
-                </span>
-              )}
-            </div>
-          </div>
+           
           <div className="flex flex-col items-center gap-1 shrink-0">
             {onTogglePlay && (
               <PlayButton
