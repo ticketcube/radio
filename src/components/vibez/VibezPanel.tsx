@@ -298,6 +298,9 @@ export function VibezPanel({
                 </span>
               )}
             </div>
+            <div className="w-[480px] max-w-full">
+              <VibezPanel nowPlaying={{ title: "Test Track", artist: "Test Artist" }} {...playProps} />
+            </div>
           </div>
           <div className="flex flex-col items-center gap-1 shrink-0">
             {onTogglePlay && (
