@@ -61,6 +61,23 @@ function moodColorFor(mood: MoodKey | null, vibes: VibeCategory[], alpha?: numbe
   return moodHsl(match.color_hsl, alpha);
 }
 
+function GlobeFlash({ color, onDone }: { color: string; onDone: () => void }) {
+  const [faded, setFaded] = useState(false);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setFaded(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  return (
+    <div
+      className="absolute inset-0 pointer-events-none transition-opacity duration-[900ms] ease-out z-10"
+      style={{ backgroundColor: color, opacity: faded ? 0 : 0.5 }}
+      onTransitionEnd={onDone}
+    />
+  );
+}
+
 export function VibezPanel({
   nowPlaying,
   isLive: isLiveProp,
@@ -82,6 +99,7 @@ export function VibezPanel({
   const [track, setTrack] = useState<{ title: string; artist: string } | null>(
     nowPlaying ? { title: nowPlaying.title, artist: nowPlaying.artist } : null
   );
+  const [flash, setFlash] = useState<{ color: string; id: number } | null>(null);
 
   useEffect(() => {
     if (isLiveProp !== undefined) {
@@ -267,13 +285,19 @@ export function VibezPanel({
             </p>
           )}
 
-          <div className="-mx-4">
+          <div className="relative -mx-4">
             <VibezMap size={size} cities={cities} venue={venue} />
+            {flash && <GlobeFlash key={flash.id} color={flash.color} onDone={() => setFlash(null)} />}
           </div>
 
           <MoodSplitBar vibes={vibes} counts={data.totals} />
 
-          <VibezButtons nowPlaying={nowPlaying} totals={data.totals} vibes={vibes} />
+          <VibezButtons
+            nowPlaying={nowPlaying}
+            totals={data.totals}
+            vibes={vibes}
+            onTap={(vibe) => setFlash({ color: moodHsl(vibe.color_hsl), id: Date.now() })}
+          />
 
           <div className="flex items-center justify-center gap-2 pt-1 flex-wrap">
             <span className="font-sans font-bold text-foreground text-sm">Tap Your Vibez</span>
