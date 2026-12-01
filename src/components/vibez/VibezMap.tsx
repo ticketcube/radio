@@ -37,7 +37,7 @@ export function VibezMap({ size, cities = [], venue, onReady, className }: Vibez
     onReady?.();
   }, [size, onReady]);
 
-  const padding = dotSet.radius * 3;
+  const padding = dotSet.radius * 1.4;
   const minX = dotSet.xMin - padding;
   const minY = dotSet.yMin - padding;
   const mapWidth = dotSet.xMax - dotSet.xMin + padding * 2;

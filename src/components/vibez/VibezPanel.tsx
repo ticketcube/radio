@@ -267,7 +267,9 @@ export function VibezPanel({
             </p>
           )}
 
-          <VibezMap size={size} cities={cities} venue={venue} />
+          <div className="-mx-4">
+            <VibezMap size={size} cities={cities} venue={venue} />
+          </div>
 
           <MoodSplitBar vibes={vibes} counts={data.totals} />
 

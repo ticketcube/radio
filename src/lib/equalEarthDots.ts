@@ -46,14 +46,14 @@ function buildDots(step: number): EqualEarthDotSet {
     xMax: X_MAX,
     yMin,
     yMax,
-    radius: step * 0.32,
+    radius: step * 0.4,
   };
 }
 
 const STEP_BY_SIZE: Record<VibezMapSize, number> = {
-  mini: 0.075,
-  card: 0.058,
-  stage: 0.046,
+  mini: 0.052,
+  card: 0.04,
+  stage: 0.03,
 };
 
 const cache = new Map<VibezMapSize, EqualEarthDotSet>();
