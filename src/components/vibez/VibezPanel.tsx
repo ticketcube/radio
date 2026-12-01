@@ -58,9 +58,13 @@ export function VibezPanel({ nowPlaying, myCity, forceSize, className }: VibezPa
     const loadVibes = async () => {
       try {
         const flagRes = await fetch("/api/feature-flags-cached");
-        const flags = await flagRes.json();
+        const flagJson = await flagRes.json();
+        const flagRows = Array.isArray(flagJson?.data) ? flagJson.data : [];
+        const moodTrackerEnabled = flagRows.find(
+          (f: { flag_name: string; enabled: boolean }) => f.flag_name === "mood_tracker_enabled"
+        )?.enabled === true;
         if (!active) return;
-        if (!flags?.mood_tracker_enabled) return;
+        if (!moodTrackerEnabled) return;
 
         const { data: rows, error } = await supabase
           .from("mood_categories")
