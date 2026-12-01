@@ -28,7 +28,7 @@ interface VibezMapProps {
   className?: string;
 }
 
-const LAND_DOT_COLOR = "#3a3d45";
+const LAND_DOT_COLOR = "#565a63";
 
 export function VibezMap({ size, cities = [], venue, onReady, className }: VibezMapProps) {
   const dotSet = EQUAL_EARTH_DOTS[size];
@@ -37,7 +37,7 @@ export function VibezMap({ size, cities = [], venue, onReady, className }: Vibez
     onReady?.();
   }, [size, onReady]);
 
-  const padding = dotSet.radius * 1.4;
+  const padding = dotSet.radius * 1.2;
   const minX = dotSet.xMin - padding;
   const minY = dotSet.yMin - padding;
   const mapWidth = dotSet.xMax - dotSet.xMin + padding * 2;
