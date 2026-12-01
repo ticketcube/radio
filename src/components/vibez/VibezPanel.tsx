@@ -288,8 +288,9 @@ export function VibezPanel({
               </span>
               {isPlaying && <EqualizerBars />}
             </div>
-            <span className="font-sans font-semibold text-foreground text-base truncate text-left">
+            <span className="font-sans font-medium text-foreground text-sm truncate text-left">
               {liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : stationTitle}
+              {track?.title ? ` - ${track.title}` : ""}
             </span>
           </div>
           <span className="font-mono text-muted text-[11px] sm:text-sm shrink-0 whitespace-nowrap">
