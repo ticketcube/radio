@@ -277,21 +277,16 @@ export function VibezPanel({
       <div className="rounded-xl border border-border bg-card overflow-hidden">
         <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border/60">
           <div className="flex flex-col gap-1 min-w-0 flex-1">
-            <div className="flex items-center gap-2 min-w-0">
-              <img
-                src="/OTWBlack.svg"
-                alt="OTW Radio"
-                className="h-6 w-auto object-contain shrink-0"
-              />
-              <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
-                {liveStatus.isLive ? "Live" : "On Air"}
+            <div className="flex items-baseline gap-2 min-w-0">
+              <span className="font-display font-semibold text-foreground text-sm sm:text-base truncate">
+                {liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : stationTitle}
               </span>
-              {isPlaying && <EqualizerBars />}
+              {track?.title && (
+                <span className="font-sans text-muted text-xs sm:text-sm truncate">
+                  {track.title}
+                </span>
+              )}
             </div>
-            <span className="font-sans font-medium text-foreground text-sm truncate text-left">
-              {liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : stationTitle}
-              {track?.title ? ` - ${track.title}` : ""}
-            </span>
           </div>
           <div className="flex flex-col items-center gap-1 shrink-0">
             {onTogglePlay && (
