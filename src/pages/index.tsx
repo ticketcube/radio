@@ -22,7 +22,7 @@ export default function Home() {
     const bannerLink = safeUrl(router.query.link);
 
     const { nowPlaying, loadError } = useNowPlaying();
-    const { isPlaying, togglePlay } = useAudioPlayback(nowPlaying?.station.listen_url);
+    const { isPlaying, isLoading, togglePlay } = useAudioPlayback(nowPlaying?.station.listen_url);
     const isCompact = useCompactLayout();
 
     useIframeAutoResize();
@@ -43,6 +43,7 @@ export default function Home() {
                         liveTitle={streamerName}
                         forceSize={isCompact ? "mini" : "auto"}
                         isPlaying={isPlaying}
+                        isLoading={isLoading}
                         onTogglePlay={togglePlay}
                         playDisabled={!nowPlaying}
                         loadError={loadError}

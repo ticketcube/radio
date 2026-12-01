@@ -31,6 +31,31 @@ interface VibezMapProps {
 
 const LAND_DOT_COLOR = "#565a63";
 const CITY_DOT_COLOR = "hsl(var(--primary))";
+const BOUNDARY_LAT_TOP = 84;
+const BOUNDARY_LAT_BOTTOM = -58;
+
+function buildBoundaryPath(): string {
+  const pts: string[] = [];
+  for (let lon = -180; lon <= 180; lon += 6) {
+    const [x, y] = project(BOUNDARY_LAT_TOP, lon);
+    pts.push(`${x},${y}`);
+  }
+  for (let lat = BOUNDARY_LAT_TOP; lat >= BOUNDARY_LAT_BOTTOM; lat -= 4) {
+    const [x, y] = project(lat, 180);
+    pts.push(`${x},${y}`);
+  }
+  for (let lon = 180; lon >= -180; lon -= 6) {
+    const [x, y] = project(BOUNDARY_LAT_BOTTOM, lon);
+    pts.push(`${x},${y}`);
+  }
+  for (let lat = BOUNDARY_LAT_BOTTOM; lat <= BOUNDARY_LAT_TOP; lat += 4) {
+    const [x, y] = project(lat, -180);
+    pts.push(`${x},${y}`);
+  }
+  return `M ${pts.join(" L ")} Z`;
+}
+
+const BOUNDARY_PATH = buildBoundaryPath();
 
 export function VibezMap({ size, cities = [], venue, flash, onReady, className }: VibezMapProps) {
   const dotSet = EQUAL_EARTH_DOTS[size];
@@ -61,11 +86,20 @@ export function VibezMap({ size, cities = [], venue, flash, onReady, className }
   return (
     <svg
       viewBox={`${minX} ${minY} ${mapWidth} ${mapHeight}`}
-      className={`block w-full h-auto ${className ?? ""}`}
+      className={`block ${className ?? "w-full h-auto"}`}
       role="img"
       aria-label="World map showing listener locations by mood"
       preserveAspectRatio="xMidYMid meet"
     >
+      <path
+        d={BOUNDARY_PATH}
+        fill="none"
+        stroke="#34373d"
+        strokeWidth={dotSet.radius * 0.8}
+        strokeLinejoin="round"
+        opacity={0.7}
+      />
+
       <g
         style={{
           fill: landColor,
@@ -93,14 +127,7 @@ function VenueMarker({ venue, radius }: { venue: VibezVenue; radius: number }) {
   const [x, y] = project(venue.lat, venue.lng);
   const s = radius * 2.5;
   return (
-    <rect
-      x={x - s / 2}
-      y={y - s / 2}
-      width={s}
-      height={s}
-      fill="white"
-      transform={`rotate(45 ${x} ${y})`}
-    >
+    <rect x={x - s / 2} y={y - s / 2} width={s} height={s} fill="white" transform={`rotate(45 ${x} ${y})`}>
       <title>{venue.name}</title>
     </rect>
   );

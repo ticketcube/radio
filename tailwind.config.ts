@@ -87,11 +87,26 @@ const config: Config = {
   				to: {
   					height: '0'
   				}
+  			},
+  			'eq-bounce-1': {
+  				'0%, 100%': { transform: 'scaleY(0.35)' },
+  				'50%': { transform: 'scaleY(1)' }
+  			},
+  			'eq-bounce-2': {
+  				'0%, 100%': { transform: 'scaleY(1)' },
+  				'50%': { transform: 'scaleY(0.3)' }
+  			},
+  			'eq-bounce-3': {
+  				'0%, 100%': { transform: 'scaleY(0.55)' },
+  				'50%': { transform: 'scaleY(0.9)' }
   			}
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out'
+  			'accordion-up': 'accordion-up 0.2s ease-out',
+  			'eq-1': 'eq-bounce-1 0.9s ease-in-out infinite',
+  			'eq-2': 'eq-bounce-2 0.7s ease-in-out infinite',
+  			'eq-3': 'eq-bounce-3 1.1s ease-in-out infinite'
   		}
   	}
   },

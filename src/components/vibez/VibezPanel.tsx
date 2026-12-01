@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Play, Pause } from "lucide-react";
+import { Play, Pause, Loader2 } from "lucide-react";
 import { createClient } from "@/integrations/supabase/client";
 import { VibezMap } from "@/components/vibez/VibezMap";
 import type { VibezCity, VibezVenue } from "@/components/vibez/VibezMap";
@@ -45,6 +45,7 @@ interface VibezPanelProps {
   forceSize?: "mini" | "card" | "stage" | "auto";
   className?: string;
   isPlaying?: boolean;
+  isLoading?: boolean;
   onTogglePlay?: () => void;
   playDisabled?: boolean;
   loadError?: boolean;
@@ -66,6 +67,51 @@ function moodColorFor(mood: MoodKey | null, vibes: VibeCategory[], alpha?: numbe
   return moodHsl(match.color_hsl, alpha);
 }
 
+function EqBars() {
+  return (
+    <span className="inline-flex items-end gap-[2px] h-3 ml-2 shrink-0 align-middle">
+      <span className="w-[2px] h-3 bg-primary rounded-full origin-bottom animate-eq-1" />
+      <span className="w-[2px] h-3 bg-primary rounded-full origin-bottom animate-eq-2" />
+      <span className="w-[2px] h-3 bg-primary rounded-full origin-bottom animate-eq-3" />
+    </span>
+  );
+}
+
+function PlayControl({
+  isPlaying,
+  isLoading,
+  onToggle,
+  disabled,
+}: {
+  isPlaying: boolean;
+  isLoading: boolean;
+  onToggle?: () => void;
+  disabled: boolean;
+}) {
+  if (!onToggle) return null;
+  const showPulse = !isPlaying && !isLoading;
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      disabled={disabled || isLoading}
+      aria-label={isPlaying ? "Pause" : "Play"}
+      className="relative shrink-0 w-14 h-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center transition-transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:pointer-events-none"
+    >
+      {showPulse && <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-40" />}
+      <span className="relative z-10 flex items-center justify-center">
+        {isLoading ? (
+          <Loader2 className="h-6 w-6 animate-spin text-white" />
+        ) : isPlaying ? (
+          <Pause className="h-6 w-6 fill-current" />
+        ) : (
+          <Play className="h-6 w-6 ml-0.5 fill-current" />
+        )}
+      </span>
+    </button>
+  );
+}
+
 export function VibezPanel({
   nowPlaying,
   isLive: isLiveProp,
@@ -75,6 +121,7 @@ export function VibezPanel({
   forceSize = "auto",
   className,
   isPlaying = false,
+  isLoading = false,
   onTogglePlay,
   playDisabled = false,
   loadError = false,
@@ -262,6 +309,10 @@ export function VibezPanel({
   const headerTitle = liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : track?.title || "OTW Radio";
   const headerSubtitle = liveStatus.isLive ? "OnesToWatch" : track?.artist || "Live stream";
 
+  const mapWrapClass =
+    size === "mini" ? "flex justify-center" : `mx-auto ${size === "card" ? "max-w-[640px]" : "max-w-2xl"}`;
+  const mapClassName = size === "mini" ? "max-h-[100px] w-auto" : "w-full h-auto";
+
   return (
     <div className={className}>
       <div className="rounded-xl border border-border bg-card overflow-hidden">
@@ -276,27 +327,20 @@ export function VibezPanel({
           <div className="min-w-0 flex-1">
             {loadError ? (
               <>
-                <div className="font-sans font-semibold text-foreground text-sm">OTW Radio</div>
-                <div className="font-mono text-muted text-xs">Connecting...</div>
+                <div className="font-display font-semibold text-foreground text-xl truncate">OTW Radio</div>
+                <div className="font-sans text-muted text-xs">Connecting...</div>
               </>
             ) : (
               <>
-                <div className="font-sans font-semibold text-foreground text-sm truncate">{headerTitle}</div>
-                <div className="font-mono text-muted text-xs truncate">{headerSubtitle}</div>
+                <div className="flex items-center min-w-0">
+                  <span className="font-display font-semibold text-foreground text-xl truncate">{headerTitle}</span>
+                  {isPlaying && !isLoading && <EqBars />}
+                </div>
+                <div className="font-sans text-muted text-xs truncate">{headerSubtitle}</div>
               </>
             )}
           </div>
-          {onTogglePlay && (
-            <button
-              type="button"
-              onClick={onTogglePlay}
-              disabled={playDisabled}
-              aria-label={isPlaying ? "Pause" : "Play"}
-              className="shrink-0 w-10 h-10 rounded-lg bg-primary text-primary-foreground flex items-center justify-center transition-transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:pointer-events-none"
-            >
-              {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 ml-0.5" />}
-            </button>
-          )}
+          <PlayControl isPlaying={isPlaying} isLoading={isLoading} onToggle={onTogglePlay} disabled={playDisabled} />
         </div>
 
         <div className="flex items-center justify-between px-4 py-3 border-b border-border/60">
@@ -312,8 +356,8 @@ export function VibezPanel({
         </div>
 
         <div className="p-4 space-y-4">
-          <div className="relative -mx-4">
-            <VibezMap size={size} cities={cities} venue={venue} flash={flash} />
+          <div className={mapWrapClass}>
+            <VibezMap size={size} cities={cities} venue={venue} flash={flash} className={mapClassName} />
           </div>
 
           <MoodSplitBar vibes={vibes} counts={data.totals} />
