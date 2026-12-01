@@ -11,7 +11,7 @@ export function MoodSplitBar({ vibes, counts, className }: MoodSplitBarProps) {
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
 
   return (
-    <div className={`flex gap-1.5 h-2.5 ${className ?? ""}`}>
+    <div className={`flex gap-2 h-4 ${className ?? ""}`}>
       {vibes.map((vibe) => {
         const share = total > 0 ? (counts[vibe.category_name] ?? 0) / total : 1 / vibes.length;
         return (
