@@ -272,29 +272,16 @@ export function VibezPanel({
           <MoodSplitBar vibes={vibes} counts={data.totals} />
 
           <VibezButtons nowPlaying={nowPlaying} totals={data.totals} vibes={vibes} />
-        </div>
 
-        <div className="flex items-center justify-between px-4 py-3 border-t border-border/60">
-          <div className="flex items-center gap-2 text-xs text-muted">
-            <span className="font-sans font-semibold text-foreground">Vibez</span>
-            <span>brought to you by</span>
-            {data.live?.sponsor ? (
-              <span className="font-mono font-semibold text-foreground border border-border rounded px-2 py-0.5 uppercase text-[10px]">
-                {data.live.sponsor}
-              </span>
-            ) : (
-              <span className="font-mono text-muted text-[10px]">OTW Radio</span>
-            )}
+          <div className="text-center pt-1">
+            <p className="font-sans font-semibold text-foreground text-sm">Tap your Vibez</p>
+            <p className="font-mono text-muted text-[11px] mt-0.5 uppercase tracking-wide">
+              brought to you by{" "}
+              <span className="text-foreground">{data.live?.sponsor || "OTW Radio"}</span>
+            </p>
           </div>
-          <span className="font-mono text-muted text-[10px] uppercase">{size}</span>
         </div>
       </div>
-
-      {myCity && (
-        <p className="text-center text-xs text-muted mt-2">
-          Tap a vibe: your city ({myCity}) lights up in that mood.
-        </p>
-      )}
     </div>
   );
 }
