@@ -273,12 +273,12 @@ export function VibezPanel({
 
           <VibezButtons nowPlaying={nowPlaying} totals={data.totals} vibes={vibes} />
 
-          <div className="text-center pt-1">
-            <p className="font-sans font-semibold text-foreground text-sm">Tap your Vibez</p>
-            <p className="font-mono text-muted text-[11px] mt-0.5 uppercase tracking-wide">
-              brought to you by{" "}
-              <span className="text-foreground">{data.live?.sponsor || "OTW Radio"}</span>
-            </p>
+          <div className="flex items-center justify-center gap-2 pt-1 flex-wrap">
+            <span className="font-sans font-bold text-foreground text-sm">Vibez</span>
+            <span className="font-sans text-muted text-sm">brought to you by</span>
+            <span className="font-mono font-bold text-foreground text-xs uppercase tracking-wide border border-border rounded px-2.5 py-1">
+              {data.live?.sponsor || "OTW Radio"}
+            </span>
           </div>
         </div>
       </div>
