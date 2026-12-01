@@ -58,12 +58,32 @@ function moodColorFor(mood: MoodKey, vibes: VibeCategory[], alpha?: number): str
   return moodHsl(match.color_hsl, alpha);
 }
 
-export function VibezPanel({ nowPlaying, myCity, stationTitle = "OTW Playlist", forceSize, className }: VibezPanelProps) {
+export function VibezPanel({ nowPlaying, myCity: myCityProp, stationTitle = "OTW Playlist", forceSize, className }: VibezPanelProps) {
   const [supabase] = useState(() => createClient());
   const [data, setData] = useState<VibezMapApiResponse | null>(null);
   const [vibes, setVibes] = useState<VibeCategory[]>([]);
   const [vibesEnabled, setVibesEnabled] = useState(false);
   const [vibesLoaded, setVibesLoaded] = useState(false);
+  const [myCity, setMyCity] = useState<string | null>(myCityProp ?? null);
+
+  useEffect(() => {
+    if (myCityProp) {
+      setMyCity(myCityProp);
+      return;
+    }
+    let active = true;
+    fetch("/api/mood/get-city")
+      .then((r) => r.json())
+      .then((d) => {
+        if (active && d?.city && d.city !== "Local" && d.city !== "Unknown") setMyCity(d.city);
+      })
+      .catch(() => {
+        if (active) setMyCity(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [myCityProp]);
 
   useEffect(() => {
     let active = true;
