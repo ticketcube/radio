@@ -79,6 +79,9 @@ export function VibezPanel({
   const [liveStatus, setLiveStatus] = useState<{ isLive: boolean; title: string } | null>(
     isLiveProp !== undefined ? { isLive: isLiveProp, title: liveTitleProp ?? "" } : null
   );
+  const [track, setTrack] = useState<{ title: string; artist: string } | null>(
+    nowPlaying ? { title: nowPlaying.title, artist: nowPlaying.artist } : null
+  );
 
   useEffect(() => {
     if (isLiveProp !== undefined) {
@@ -96,6 +99,12 @@ export function VibezPanel({
           isLive: Boolean(json?.live?.is_live),
           title: json?.live?.streamer_name || "",
         });
+        if (json?.now_playing?.song?.title) {
+          setTrack({
+            title: json.now_playing.song.title,
+            artist: json.now_playing.song.artist || "",
+          });
+        }
       } catch {
         if (active) setLiveStatus({ isLive: false, title: "" });
       }
@@ -251,6 +260,13 @@ export function VibezPanel({
         </div>
 
         <div className="p-4 space-y-4">
+          {track?.title && (
+            <p className="font-mono text-xs text-muted truncate">
+              Now playing: <span className="text-foreground">{track.title}</span>
+              {track.artist ? ` — ${track.artist}` : ""}
+            </p>
+          )}
+
           <VibezMap size={size} cities={cities} venue={venue} />
 
           <MoodSplitBar vibes={vibes} counts={data.totals} />

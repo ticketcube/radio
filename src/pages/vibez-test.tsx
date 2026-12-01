@@ -8,40 +8,28 @@ export default function VibezMapTest() {
       <section className="space-y-2">
         <p className="text-sm text-muted font-mono">forceSize=&quot;mini&quot;</p>
         <div className="w-[480px] max-w-full">
-          <VibezPanel
-            forceSize="mini"
-            myCity="Chicago"
-            nowPlaying={{ title: "Test Track", artist: "Test Artist" }}
-          />
+          <VibezPanel forceSize="mini" nowPlaying={{ title: "Test Track", artist: "Test Artist" }} />
         </div>
       </section>
 
       <section className="space-y-2">
         <p className="text-sm text-muted font-mono">forceSize=&quot;card&quot;</p>
         <div className="w-[480px] max-w-full">
-          <VibezPanel
-            forceSize="card"
-            myCity="Chicago"
-            nowPlaying={{ title: "Test Track", artist: "Test Artist" }}
-          />
+          <VibezPanel forceSize="card" nowPlaying={{ title: "Test Track", artist: "Test Artist" }} />
         </div>
       </section>
 
       <section className="space-y-2">
         <p className="text-sm text-muted font-mono">forceSize=&quot;stage&quot;</p>
         <div className="w-[640px] max-w-full">
-          <VibezPanel
-            forceSize="stage"
-            myCity="Chicago"
-            nowPlaying={{ title: "Test Track", artist: "Test Artist" }}
-          />
+          <VibezPanel forceSize="stage" nowPlaying={{ title: "Test Track", artist: "Test Artist" }} />
         </div>
       </section>
 
       <section className="space-y-2">
         <p className="text-sm text-muted font-mono">auto (driven by live listener count)</p>
         <div className="w-[480px] max-w-full">
-          <VibezPanel myCity="Chicago" nowPlaying={{ title: "Test Track", artist: "Test Artist" }} />
+          <VibezPanel nowPlaying={{ title: "Test Track", artist: "Test Artist" }} />
         </div>
       </section>
     </div>

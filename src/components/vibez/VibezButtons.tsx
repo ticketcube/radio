@@ -170,7 +170,6 @@ export function VibezButtons({ nowPlaying, totals, vibes: vibesProp, onVibeSubmi
   return (
     <div className={`grid grid-cols-4 gap-2 ${compact ? "gap-1.5" : ""}`}>
       {vibes.map((vibe) => {
-        const pct = totalCount > 0 ? Math.round((counts[vibe.category_name] / totalCount) * 100) : 0;
         const isLead = vibe.category_name === leadCategory && totalCount > 0;
         const isTapped = tappedId === vibe.id;
 
@@ -180,9 +179,9 @@ export function VibezButtons({ nowPlaying, totals, vibes: vibesProp, onVibeSubmi
             type="button"
             onClick={() => handleTap(vibe)}
             disabled={disabled}
-            aria-label={`${vibe.label}, ${pct}%`}
-            className={`flex flex-col items-center justify-center gap-1 rounded-xl border-2 transition-all duration-150 ${
-              compact ? "py-2.5" : "py-4"
+            aria-label={vibe.label}
+            className={`flex flex-col items-center justify-center gap-0.5 rounded-xl border-2 transition-all duration-150 ${
+              compact ? "py-2" : "py-2.5"
             } px-1 ${isTapped ? "scale-95" : "hover:scale-[1.02]"} ${
               disabled && !isTapped ? "opacity-40" : ""
             } ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`}
@@ -192,13 +191,13 @@ export function VibezButtons({ nowPlaying, totals, vibes: vibesProp, onVibeSubmi
               boxShadow: isLead ? `0 0 24px ${moodHsl(vibe.color_hsl, 0.25)}` : "none",
             }}
           >
-            <span className={compact ? "text-2xl leading-none" : "text-3xl leading-none"}>{vibe.emoji}</span>
-            <span className={`font-sans font-semibold text-foreground ${compact ? "text-xs" : "text-sm"}`}>
+            <span className={compact ? "text-xl leading-none" : "text-2xl leading-none"}>{vibe.emoji}</span>
+            <span className={`font-sans font-semibold text-foreground ${compact ? "text-[11px]" : "text-xs"}`}>
               {vibe.label}
             </span>
-            <span className={`font-mono text-muted ${compact ? "text-[10px]" : "text-xs"}`}>
-              {disabled && isTapped ? `again in ${cooldownLeft}s` : `${pct}%`}
-            </span>
+            {disabled && isTapped && (
+              <span className="font-mono text-muted text-[10px]">again in {cooldownLeft}s</span>
+            )}
           </button>
         );
       })}
