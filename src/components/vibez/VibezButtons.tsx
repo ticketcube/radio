@@ -19,10 +19,11 @@ interface VibezButtonsProps {
   totals?: Partial<Record<string, number>>;
   vibes?: VibeCategory[];
   onVibeSubmit?: (category: string, colorHsl: string) => void;
+  onTap?: (vibe: VibeCategory) => void;
   compact?: boolean;
 }
 
-export function VibezButtons({ nowPlaying, totals, vibes: vibesProp, onVibeSubmit, compact }: VibezButtonsProps) {
+export function VibezButtons({ nowPlaying, totals, vibes: vibesProp, onVibeSubmit, onTap, compact }: VibezButtonsProps) {
   const [enabled, setEnabled] = useState(Boolean(vibesProp && vibesProp.length > 0));
   const [loading, setLoading] = useState(!vibesProp);
   const [vibes, setVibes] = useState<VibeCategory[]>(vibesProp ?? []);
@@ -124,6 +125,7 @@ export function VibezButtons({ nowPlaying, totals, vibes: vibesProp, onVibeSubmi
       navigator.vibrate(HAPTIC_DURATION_MS);
     }
 
+    onTap?.(vibe);
     setLocalBumps((prev) => ({
       ...prev,
       [vibe.category_name]: (prev[vibe.category_name] ?? 0) + 1,
