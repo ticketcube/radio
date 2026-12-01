@@ -286,8 +286,7 @@ export function VibezPanel({
           )}
 
           <div className="relative -mx-4">
-            <VibezMap size={size} cities={cities} venue={venue} />
-            {flash && <GlobeFlash key={flash.id} color={flash.color} onDone={() => setFlash(null)} />}
+            <VibezMap size={size} cities={cities} venue={venue} flash={flash} />
           </div>
 
           <MoodSplitBar vibes={vibes} counts={data.totals} />

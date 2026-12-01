@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { project } from "@/lib/equalEarth";
 import { EQUAL_EARTH_DOTS, VibezMapSize } from "@/lib/equalEarthDots";
 
@@ -24,18 +24,33 @@ interface VibezMapProps {
   size: VibezMapSize;
   cities?: VibezCity[];
   venue?: VibezVenue | null;
+  flash?: { color: string; id: number } | null;
   onReady?: () => void;
   className?: string;
 }
 
 const LAND_DOT_COLOR = "#565a63";
+const CITY_DOT_COLOR = "hsl(var(--primary))";
 
-export function VibezMap({ size, cities = [], venue, onReady, className }: VibezMapProps) {
+export function VibezMap({ size, cities = [], venue, flash, onReady, className }: VibezMapProps) {
   const dotSet = EQUAL_EARTH_DOTS[size];
+  const [landColor, setLandColor] = useState(LAND_DOT_COLOR);
+  const [landDuration, setLandDuration] = useState(400);
 
   useEffect(() => {
     onReady?.();
   }, [size, onReady]);
+
+  useEffect(() => {
+    if (!flash) return;
+    setLandDuration(200);
+    setLandColor(flash.color);
+    const timer = setTimeout(() => {
+      setLandDuration(800);
+      setLandColor(LAND_DOT_COLOR);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [flash]);
 
   const padding = dotSet.radius * 1.2;
   const minX = dotSet.xMin - padding;
@@ -51,7 +66,14 @@ export function VibezMap({ size, cities = [], venue, onReady, className }: Vibez
       aria-label="World map showing listener locations by mood"
       preserveAspectRatio="xMidYMid meet"
     >
-      <g fill={LAND_DOT_COLOR}>
+      <g
+        style={{
+          fill: landColor,
+          transitionProperty: "fill",
+          transitionDuration: `${landDuration}ms`,
+          transitionTimingFunction: "ease-out",
+        }}
+      >
         {dotSet.dots.map((dot, i) => (
           <circle key={i} cx={dot.x} cy={dot.y} r={dotSet.radius} />
         ))}
@@ -61,24 +83,7 @@ export function VibezMap({ size, cities = [], venue, onReady, className }: Vibez
 
       {cities.map((c) => {
         const [x, y] = project(c.lat, c.lng);
-        const glowR = dotSet.radius * 2.2 * (c.count ? Math.sqrt(Math.min(c.count, 60)) / 3 : 1);
-        return (
-          <g key={c.city}>
-            <circle cx={x} cy={y} r={Math.max(glowR, dotSet.radius * 1.5)} fill={c.color} opacity={0.35} />
-            <circle cx={x} cy={y} r={dotSet.radius * 1.4} fill={c.color} />
-            {c.named && (
-              <text
-                x={x}
-                y={y - dotSet.radius * 4}
-                textAnchor="middle"
-                fontSize={dotSet.radius * 5}
-                className="fill-foreground font-sans"
-              >
-                {c.city}
-              </text>
-            )}
-          </g>
-        );
+        return <circle key={`${c.lat}-${c.lng}-${c.city}`} cx={x} cy={y} r={dotSet.radius * 1.3} fill={CITY_DOT_COLOR} />;
       })}
     </svg>
   );
