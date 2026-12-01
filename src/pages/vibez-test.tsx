@@ -1,58 +1,47 @@
-import { VibezMap } from "@/components/vibez/VibezMap";
-import type { VibezCity } from "@/components/vibez/VibezMap";
-import { VibezButtons } from "@/components/vibez/VibezButtons";
-
-const MOOD_COLORS = {
-  cozy: "hsl(330 70% 60%)",
-  party: "hsl(348 100% 54%)",
-  reflection: "hsl(160 50% 55%)",
-  focus: "hsl(210 70% 60%)",
-};
-
-const SAMPLE_CITIES: VibezCity[] = [
-  { city: "New York", lat: 40.7, lng: -74.0, lead: "party", color: MOOD_COLORS.party, count: 18, named: true },
-  { city: "London", lat: 51.5, lng: -0.1, lead: "cozy", color: MOOD_COLORS.cozy, count: 9, named: true },
-  { city: "Lagos", lat: 6.5, lng: 3.4, lead: "party", color: MOOD_COLORS.party, count: 2, named: false },
-  { city: "Tokyo", lat: 35.7, lng: 139.7, lead: "focus", color: MOOD_COLORS.focus, count: 5, named: true },
-  { city: "São Paulo", lat: -23.5, lng: -46.6, lead: "reflection", color: MOOD_COLORS.reflection, count: 1, named: false },
-  { city: "Sydney", lat: -33.9, lng: 151.2, lead: "cozy", color: MOOD_COLORS.cozy, count: 3, named: false },
-];
-
-const VENUE = { lat: 34.05, lng: -118.24, name: "The Echo, Los Angeles" };
+import { VibezPanel } from "@/components/vibez/VibezPanel";
 
 export default function VibezMapTest() {
   return (
-    <div className="min-h-screen bg-background p-6 space-y-10">
-      <h1 className="font-sans text-xl text-foreground font-semibold">VibezMap — Task 1 visual check</h1>
+    <div className="min-h-screen bg-background p-6 space-y-12">
+      <h1 className="font-sans text-xl text-foreground font-semibold">VibezPanel — unified module visual check</h1>
 
       <section className="space-y-2">
-        <p className="text-sm text-muted font-mono">mini — 320px wide</p>
-        <div className="w-[320px] bg-accent rounded-lg p-3">
-          <VibezMap size="mini" cities={SAMPLE_CITIES} />
-        </div>
-      </section>
-
-      <section className="space-y-2">
-        <p className="text-sm text-muted font-mono">card — 440px wide</p>
-        <div className="w-[440px] bg-accent rounded-lg p-3">
-          <VibezMap size="card" cities={SAMPLE_CITIES} />
-        </div>
-      </section>
-
-      <section className="space-y-2">
-        <p className="text-sm text-muted font-mono">stage — 1200px wide, with venue</p>
-        <div className="w-[1200px] max-w-full bg-accent rounded-lg p-3">
-          <VibezMap size="stage" cities={SAMPLE_CITIES} venue={VENUE} />
-        </div>
-      </section>
-
-      <section className="space-y-2">
-        <p className="text-sm text-muted font-mono">VibezButtons — Task 3 visual check</p>
-        <div className="w-[440px] max-w-full bg-card rounded-lg p-3">
-          <VibezButtons
+        <p className="text-sm text-muted font-mono">forceSize=&quot;mini&quot;</p>
+        <div className="w-[480px] max-w-full">
+          <VibezPanel
+            forceSize="mini"
+            myCity="Chicago"
             nowPlaying={{ title: "Test Track", artist: "Test Artist" }}
-            totals={{ cozy: 9, party: 18, reflection: 1, focus: 5 }}
           />
+        </div>
+      </section>
+
+      <section className="space-y-2">
+        <p className="text-sm text-muted font-mono">forceSize=&quot;card&quot;</p>
+        <div className="w-[480px] max-w-full">
+          <VibezPanel
+            forceSize="card"
+            myCity="Chicago"
+            nowPlaying={{ title: "Test Track", artist: "Test Artist" }}
+          />
+        </div>
+      </section>
+
+      <section className="space-y-2">
+        <p className="text-sm text-muted font-mono">forceSize=&quot;stage&quot;</p>
+        <div className="w-[640px] max-w-full">
+          <VibezPanel
+            forceSize="stage"
+            myCity="Chicago"
+            nowPlaying={{ title: "Test Track", artist: "Test Artist" }}
+          />
+        </div>
+      </section>
+
+      <section className="space-y-2">
+        <p className="text-sm text-muted font-mono">auto (driven by live listener count)</p>
+        <div className="w-[480px] max-w-full">
+          <VibezPanel myCity="Chicago" nowPlaying={{ title: "Test Track", artist: "Test Artist" }} />
         </div>
       </section>
     </div>

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { createClient } from "@/integrations/supabase/client";
+import { moodHsl } from "@/lib/moodColor";
 
 const RATE_LIMIT_SECONDS = 15;
 const HAPTIC_DURATION_MS = 50;
@@ -16,14 +17,15 @@ export interface VibeCategory {
 interface VibezButtonsProps {
   nowPlaying?: { title: string; artist: string; id?: string };
   totals?: Partial<Record<string, number>>;
+  vibes?: VibeCategory[];
   onVibeSubmit?: (category: string, colorHsl: string) => void;
   compact?: boolean;
 }
 
-export function VibezButtons({ nowPlaying, totals, onVibeSubmit, compact }: VibezButtonsProps) {
-  const [enabled, setEnabled] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [vibes, setVibes] = useState<VibeCategory[]>([]);
+export function VibezButtons({ nowPlaying, totals, vibes: vibesProp, onVibeSubmit, compact }: VibezButtonsProps) {
+  const [enabled, setEnabled] = useState(Boolean(vibesProp && vibesProp.length > 0));
+  const [loading, setLoading] = useState(!vibesProp);
+  const [vibes, setVibes] = useState<VibeCategory[]>(vibesProp ?? []);
   const [supabase] = useState(() => createClient());
   const [sessionReady, setSessionReady] = useState(false);
   const [localBumps, setLocalBumps] = useState<Record<string, number>>({});
@@ -33,6 +35,13 @@ export function VibezButtons({ nowPlaying, totals, onVibeSubmit, compact }: Vibe
   const cooldownRef = useRef<number | null>(null);
 
   useEffect(() => {
+    if (vibesProp) {
+      setVibes(vibesProp);
+      setEnabled(vibesProp.length > 0);
+      setLoading(false);
+      return;
+    }
+
     let active = true;
 
     const init = async () => {
@@ -65,7 +74,7 @@ export function VibezButtons({ nowPlaying, totals, onVibeSubmit, compact }: Vibe
     return () => {
       active = false;
     };
-  }, [supabase]);
+  }, [supabase, vibesProp]);
 
   useEffect(() => {
     if (cooldownUntil <= Date.now()) {
@@ -159,7 +168,7 @@ export function VibezButtons({ nowPlaying, totals, onVibeSubmit, compact }: Vibe
   };
 
   return (
-    <div className={`flex items-stretch gap-2 ${compact ? "flex-wrap" : ""}`}>
+    <div className={`grid grid-cols-4 gap-2 ${compact ? "gap-1.5" : ""}`}>
       {vibes.map((vibe) => {
         const pct = totalCount > 0 ? Math.round((counts[vibe.category_name] / totalCount) * 100) : 0;
         const isLead = vibe.category_name === leadCategory && totalCount > 0;
@@ -172,21 +181,22 @@ export function VibezButtons({ nowPlaying, totals, onVibeSubmit, compact }: Vibe
             onClick={() => handleTap(vibe)}
             disabled={disabled}
             aria-label={`${vibe.label}, ${pct}%`}
-            className={`flex-1 flex flex-col items-center justify-center gap-0.5 rounded-lg border transition-all duration-150 py-2 px-1 ${
-              compact ? "min-w-[70px]" : "min-w-[84px]"
-            } ${isTapped ? "scale-95" : "hover:scale-[1.03]"} ${
-              disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
-            }`}
+            className={`flex flex-col items-center justify-center gap-1 rounded-xl border-2 transition-all duration-150 ${
+              compact ? "py-2.5" : "py-4"
+            } px-1 ${isTapped ? "scale-95" : "hover:scale-[1.02]"} ${
+              disabled && !isTapped ? "opacity-40" : ""
+            } ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`}
             style={{
-              backgroundColor: isLead ? `hsl(${vibe.color_hsl} / 0.16)` : "hsl(var(--accent) / 0.5)",
-              borderColor: isLead ? `hsl(${vibe.color_hsl})` : "hsl(var(--border))",
+              backgroundColor: isLead ? moodHsl(vibe.color_hsl, 0.14) : "hsl(var(--accent) / 0.5)",
+              borderColor: isLead ? moodHsl(vibe.color_hsl) : "hsl(var(--border))",
+              boxShadow: isLead ? `0 0 24px ${moodHsl(vibe.color_hsl, 0.25)}` : "none",
             }}
           >
-            <span className={compact ? "text-xl" : "text-2xl"}>{vibe.emoji}</span>
-            <span className={`font-sans font-medium text-foreground ${compact ? "text-[10px]" : "text-xs"}`}>
+            <span className={compact ? "text-2xl leading-none" : "text-3xl leading-none"}>{vibe.emoji}</span>
+            <span className={`font-sans font-semibold text-foreground ${compact ? "text-xs" : "text-sm"}`}>
               {vibe.label}
             </span>
-            <span className={`font-mono text-muted ${compact ? "text-[9px]" : "text-[10px]"}`}>
+            <span className={`font-mono text-muted ${compact ? "text-[10px]" : "text-xs"}`}>
               {disabled && isTapped ? `again in ${cooldownLeft}s` : `${pct}%`}
             </span>
           </button>
