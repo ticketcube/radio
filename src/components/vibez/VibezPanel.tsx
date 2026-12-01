@@ -36,6 +36,8 @@ interface VibezMapApiResponse {
 
 interface VibezPanelProps {
   nowPlaying?: { title: string; artist: string; id?: string };
+  isLive?: boolean;
+  liveTitle?: string;
   myCity?: string;
   stationTitle?: string;
   forceSize?: "mini" | "card" | "stage";
@@ -58,13 +60,53 @@ function moodColorFor(mood: MoodKey, vibes: VibeCategory[], alpha?: number): str
   return moodHsl(match.color_hsl, alpha);
 }
 
-export function VibezPanel({ nowPlaying, myCity: myCityProp, stationTitle = "OTW Playlist", forceSize, className }: VibezPanelProps) {
+export function VibezPanel({
+  nowPlaying,
+  isLive: isLiveProp,
+  liveTitle: liveTitleProp,
+  myCity: myCityProp,
+  stationTitle = "OTW Playlist",
+  forceSize,
+  className,
+}: VibezPanelProps) {
   const [supabase] = useState(() => createClient());
   const [data, setData] = useState<VibezMapApiResponse | null>(null);
   const [vibes, setVibes] = useState<VibeCategory[]>([]);
   const [vibesEnabled, setVibesEnabled] = useState(false);
   const [vibesLoaded, setVibesLoaded] = useState(false);
   const [myCity, setMyCity] = useState<string | null>(myCityProp ?? null);
+  const [liveStatus, setLiveStatus] = useState<{ isLive: boolean; title: string } | null>(
+    isLiveProp !== undefined ? { isLive: isLiveProp, title: liveTitleProp ?? "" } : null
+  );
+
+  useEffect(() => {
+    if (isLiveProp !== undefined) {
+      setLiveStatus({ isLive: isLiveProp, title: liveTitleProp ?? "" });
+      return;
+    }
+    let active = true;
+
+    const pollLive = async () => {
+      try {
+        const res = await fetch("/api/now-playing");
+        const json = await res.json();
+        if (!active) return;
+        setLiveStatus({
+          isLive: Boolean(json?.live?.is_live),
+          title: json?.live?.streamer_name || "",
+        });
+      } catch {
+        if (active) setLiveStatus({ isLive: false, title: "" });
+      }
+    };
+
+    pollLive();
+    const interval = setInterval(pollLive, POLL_MS);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, [isLiveProp, liveTitleProp]);
 
   useEffect(() => {
     if (myCityProp) {
@@ -164,9 +206,9 @@ export function VibezPanel({ nowPlaying, myCity: myCityProp, stationTitle = "OTW
     };
   }, []);
 
-  if (!vibesLoaded || !vibesEnabled || !data) return null;
+  if (!vibesLoaded || !vibesEnabled || !data || !liveStatus) return null;
 
-  const size = forceSize ?? (data.live ? "stage" : data.listeners < 30 ? "mini" : "card");
+  const size = forceSize ?? (liveStatus.isLive ? "stage" : data.listeners < 30 ? "mini" : "card");
 
   const venue: VibezVenue | undefined = data.live
     ? { lat: data.live.lat, lng: data.live.lng, name: data.live.venue }
@@ -198,10 +240,10 @@ export function VibezPanel({ nowPlaying, myCity: myCityProp, stationTitle = "OTW
         <div className="flex items-center justify-between px-4 py-3 border-b border-border/60">
           <div className="flex items-center gap-2 min-w-0">
             <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
-              {data.live ? "Live" : "On Air"}
+              {liveStatus.isLive ? "Live" : "On Air"}
             </span>
             <span className="font-sans font-semibold text-foreground text-base truncate">
-              {data.live ? data.live.venue : stationTitle}
+              {liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : stationTitle}
             </span>
           </div>
           <span className="font-mono text-muted text-sm shrink-0">{data.listeners.toLocaleString()} listening</span>
