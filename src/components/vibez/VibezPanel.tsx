@@ -290,7 +290,7 @@ export function VibezPanel({
               {liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : stationTitle}
             </span>
           </div>
-          <span className="font-mono text-muted text-sm shrink-0 hidden sm:inline">
+          <span className="font-mono text-muted text-[11px] sm:text-sm shrink-0 whitespace-nowrap">
             {data.listeners.toLocaleString()} listening
           </span>
           {onTogglePlay && (

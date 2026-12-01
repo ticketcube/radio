@@ -83,7 +83,14 @@ export function VibezMap({ size, cities = [], venue, flash, onReady, className }
 
       {cities.map((c) => {
         const [x, y] = project(c.lat, c.lng);
-        return <circle key={`${c.lat}-${c.lng}-${c.city}`} cx={x} cy={y} r={dotSet.radius * 1.3} fill={CITY_DOT_COLOR} />;
+        const key = `${c.lat}-${c.lng}-${c.city}`;
+        return (
+          <g key={key}>
+            <circle cx={x} cy={y} r={dotSet.radius * 3} fill={CITY_DOT_COLOR} opacity="0.18" style={{ filter: "blur(1.5px)" }} />
+            <circle cx={x} cy={y} r={dotSet.radius * 1.8} fill={CITY_DOT_COLOR} opacity="0.4" style={{ filter: "blur(0.5px)" }} />
+            <circle cx={x} cy={y} r={dotSet.radius * 1.5} fill={CITY_DOT_COLOR} opacity="1" />
+          </g>
+        );
       })}
     </svg>
   );
