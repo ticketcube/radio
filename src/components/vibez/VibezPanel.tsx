@@ -272,80 +272,30 @@ export function VibezPanel({
     })),
   ];
 
- const isStationId =
-  !track?.title ||
-  track.title === stationTitle ||
-  /ones\s*to\s*watch/i.test(track?.artist ?? "");
-
-const title = liveStatus.isLive
-  ? liveStatus.title || data.live?.venue || "Live DJ"
-  : isStationId ? "OTW Playlist" : track!.title;
-
-const subtitle = liveStatus.isLive
-  ? data.live?.artist || ""
-  : isStationId ? `${stationTitle} mix` : track?.artist || "";
-
-const blockLine = !liveStatus.isLive && !isStationId ? stationTitle : "";
-const art: string | undefined = !isStationId ? (track as any)?.art : undefined;
-
-// ---------- return ----------
-return (
-  <div className={className}>
-    <div className="rounded-xl border border-border bg-card overflow-hidden">
-      {/* Row 1: station bar (OTW branding) */}
-      <div className="flex items-center justify-between gap-3 px-6 h-14 border-b border-border/60">
-        <div className="flex items-center gap-2 min-w-0">
-          {/* OTWBlack.svg is black; brightness-0 invert makes it white on the dark card */}
+  return (
+    <div className={className}>
+      <div className="rounded-xl border border-border bg-card overflow-hidden">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-border/60">
           <img
             src="/OTWBlack.svg"
-            alt="Ones To Watch"
-            className="h-7 w-auto shrink-0 brightness-0 invert"
+            alt="OTW Radio"
+            className="h-6 w-auto object-contain shrink-0"
           />
-          <span className="font-display font-semibold text-foreground text-base">Radio</span>
-        </div>
-        <div className="flex items-center gap-3 shrink-0">
-          <span className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground font-mono text-[11px] font-bold uppercase tracking-wide rounded px-2 py-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-white motion-safe:animate-pulse" />
-            {liveStatus.isLive ? "Live" : "On Air"}
-          </span>
-          {data.listeners >= 5 && (
-            <span className="font-mono text-muted text-xs sm:text-sm whitespace-nowrap">
-              {data.listeners.toLocaleString()} listening
-            </span>
-          )}
-        </div>
-      </div>
-
-      <div className="p-6 space-y-5">
-        {/* Row 2: now playing */}
-        <div className="flex items-center gap-4">
-          {art ? (
-            <img
-              src={art}
-              alt=""
-              className="h-14 w-14 sm:h-[72px] sm:w-[72px] rounded-[10px] object-cover shrink-0"
-            />
-          ) : (
-            <div className="h-14 w-14 sm:h-[72px] sm:w-[72px] rounded-[10px] shrink-0 grid place-items-center bg-gradient-to-br from-primary via-fuchsia-700 to-indigo-900 font-display font-bold text-white text-2xl">
-              {title.charAt(0)}
-            </div>
-          )}
-
-          <div className="min-w-0 flex-1">
+          <div className="flex flex-col min-w-0 flex-1 gap-1">
             <div className="flex items-center gap-2 min-w-0">
+              <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
+                {liveStatus.isLive ? "Live" : "On Air"}
+              </span>
               {isPlaying && <EqualizerBars />}
-              <h2 className="font-display font-semibold text-foreground text-lg sm:text-xl leading-tight truncate">
-                {title}
-              </h2>
             </div>
-            {subtitle && (
-              <p className="font-sans text-muted text-sm sm:text-[15px] truncate mt-0.5">{subtitle}</p>
-            )}
-            {blockLine && (
-              <p className="font-sans text-muted/70 text-xs sm:text-[13px] truncate mt-0.5">{blockLine}</p>
-            )}
+            <span className="font-sans font-medium text-foreground text-sm truncate text-left">
+              {liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : stationTitle}
+              {track?.title ? ` - ${track.title}` : ""}
+            </span>
           </div>
-
+          <span className="font-mono text-muted text-[11px] sm:text-sm shrink-0 whitespace-nowrap">
+            {data.listeners.toLocaleString()} listening
+          </span>
           {onTogglePlay && (
             <PlayButton
               state={isLoadingAudio ? "loading" : isPlaying ? "playing" : "stopped"}
@@ -355,30 +305,36 @@ return (
           )}
         </div>
 
-        {/* Vibez */}
-        <div className="mx-auto w-full max-w-[640px]">
-          <VibezMap size={size} cities={cities} venue={venue} flash={flash} />
-        </div>
+        <div className="p-4 space-y-4">
+          {track?.title && (
+            <p className="font-mono text-xs text-muted truncate">
+              Now playing: <span className="text-foreground">{track.title}</span>
+              {track.artist ? ` — ${track.artist}` : ""}
+            </p>
+          )}
 
-        <MoodSplitBar vibes={vibes} counts={data.totals} />
+          <div className="relative -mx-4">
+            <VibezMap size={size} cities={cities} venue={venue} flash={flash} />
+          </div>
 
-        <VibezButtons
-          nowPlaying={nowPlaying}
-          totals={data.totals}
-          vibes={vibes}
-          onTap={(vibe) => setFlash({ color: moodHsl(vibe.color_hsl), id: Date.now() })}
-        />
+          <MoodSplitBar vibes={vibes} counts={data.totals} />
 
-        {liveStatus.isLive && (
-          <div className="flex items-center justify-center gap-2 flex-wrap">
-            <span className="font-display font-semibold text-foreground text-sm">Vibez</span>
+          <VibezButtons
+            nowPlaying={nowPlaying}
+            totals={data.totals}
+            vibes={vibes}
+            onTap={(vibe) => setFlash({ color: moodHsl(vibe.color_hsl), id: Date.now() })}
+          />
+
+          <div className="flex items-center justify-center gap-2 pt-1 flex-wrap">
+            <span className="font-sans font-bold text-foreground text-sm">Tap Your Vibez</span>
             <span className="font-sans text-muted text-sm">brought to you by</span>
             <span className="font-mono font-bold text-foreground text-xs uppercase tracking-wide border border-border rounded px-2.5 py-1">
               {data.live?.sponsor || "SPONSOR"}
             </span>
           </div>
-        )}
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+}
