@@ -67,12 +67,19 @@ function moodColorFor(mood: MoodKey | null, vibes: VibeCategory[], alpha?: numbe
   return moodHsl(match.color_hsl, alpha);
 }
 
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "OTW";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
+
 function EqBars() {
   return (
-    <span className="inline-flex items-end gap-[2px] h-3 ml-2 shrink-0 align-middle">
-      <span className="w-[2px] h-3 bg-primary rounded-full origin-bottom animate-eq-1" />
-      <span className="w-[2px] h-3 bg-primary rounded-full origin-bottom animate-eq-2" />
-      <span className="w-[2px] h-3 bg-primary rounded-full origin-bottom animate-eq-3" />
+    <span className="inline-flex items-end gap-[2px] h-3 shrink-0 align-middle">
+      <span className="w-[2px] h-3 bg-primary rounded-full origin-bottom motion-safe:animate-eq-1" />
+      <span className="w-[2px] h-3 bg-primary rounded-full origin-bottom motion-safe:animate-eq-2" />
+      <span className="w-[2px] h-3 bg-primary rounded-full origin-bottom motion-safe:animate-eq-3" />
     </span>
   );
 }
@@ -95,10 +102,10 @@ function PlayControl({
       type="button"
       onClick={onToggle}
       disabled={disabled || isLoading}
-      aria-label={isPlaying ? "Pause" : "Play"}
-      className="relative shrink-0 w-14 h-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center transition-transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:pointer-events-none"
+      aria-label={isPlaying ? "Pause OTW Radio" : "Play OTW Radio"}
+      className="relative shrink-0 w-14 h-14 max-[480px]:w-12 max-[480px]:h-12 rounded-full bg-primary text-white flex items-center justify-center transition-transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:pointer-events-none"
     >
-      {showPulse && <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-40" />}
+      {showPulse && <span className="absolute inset-0 rounded-full bg-primary motion-safe:animate-pulse-slow" />}
       <span className="relative z-10 flex items-center justify-center">
         {isLoading ? (
           <Loader2 className="h-6 w-6 animate-spin text-white" />
@@ -306,53 +313,66 @@ export function VibezPanel({
     })),
   ];
 
-  const headerTitle = liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : track?.title || "OTW Radio";
-  const headerSubtitle = liveStatus.isLive ? "OnesToWatch" : track?.artist || "Live stream";
-
   const mapWrapClass =
     size === "mini" ? "flex justify-center" : `mx-auto ${size === "card" ? "max-w-[640px]" : "max-w-2xl"}`;
   const mapClassName = size === "mini" ? "max-h-[100px] w-auto" : "w-full h-auto";
 
+  const rawTitle = liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : track?.title || "OTW Radio";
+  const rawArtist = liveStatus.isLive ? "Ones To Watch" : track?.artist || "";
+  const displayTitle = rawTitle;
+  const displayArtist = rawArtist && rawArtist !== rawTitle ? rawArtist : "Ones To Watch";
+  const blockName = liveStatus.isLive ? `${stationTitle} \u00b7 ${liveStatus.title || "Live"}` : stationTitle;
+  const art = !liveStatus.isLive ? nowPlaying?.art : undefined;
+  const initials = getInitials(liveStatus.isLive ? displayArtist : track?.artist || track?.title || "OTW");
+
   return (
     <div className={className}>
       <div className="rounded-xl border border-border bg-card overflow-hidden">
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-border/60">
-          <div className="w-11 h-11 rounded-lg bg-accent flex-shrink-0 overflow-hidden flex items-center justify-center">
-            {nowPlaying?.art ? (
-              <img src={nowPlaying.art} alt="" className="w-full h-full object-cover" />
-            ) : (
-              <img src="/favicon.png" alt="OTW" className="w-7 h-7 opacity-80" />
+        <div className="flex items-center justify-between px-4 h-[52px] border-b border-[#2a2a2f]">
+          <div className="flex items-center gap-2 min-w-0">
+            <img src="/OTWCOLOR_copy.png" alt="OTW" className="h-[26px] w-auto shrink-0" />
+            <span className="font-display font-semibold text-base text-white">Radio</span>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="flex items-center gap-1.5 bg-primary text-white font-mono text-xs rounded-[4px] px-2 py-0.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-white motion-safe:animate-blink-slow" />
+              {liveStatus.isLive ? "LIVE" : "ON AIR"}
+            </span>
+            {data.listeners >= 5 && (
+              <span className="font-mono text-[14px] text-[#a3a3ad]">{data.listeners.toLocaleString()} listening</span>
             )}
           </div>
-          <div className="min-w-0 flex-1">
-            {loadError ? (
-              <>
-                <div className="font-display font-semibold text-foreground text-xl truncate">OTW Radio</div>
-                <div className="font-sans text-muted text-xs">Connecting...</div>
-              </>
-            ) : (
-              <>
-                <div className="flex items-center min-w-0">
-                  <span className="font-display font-semibold text-foreground text-xl truncate">{headerTitle}</span>
-                  {isPlaying && !isLoading && <EqBars />}
-                </div>
-                <div className="font-sans text-muted text-xs truncate">{headerSubtitle}</div>
-              </>
-            )}
-          </div>
-          <PlayControl isPlaying={isPlaying} isLoading={isLoading} onToggle={onTogglePlay} disabled={playDisabled} />
         </div>
 
-        <div className="flex items-center justify-between px-4 py-3 border-b border-border/60">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
-              {liveStatus.isLive ? "Live" : "On Air"}
-            </span>
-            <span className="font-sans font-semibold text-foreground text-base truncate">
-              {liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : stationTitle}
-            </span>
+        <div className="flex items-center gap-4 p-5">
+          <div className="shrink-0 w-[72px] h-[72px] max-[480px]:w-14 max-[480px]:h-14 rounded-[10px] overflow-hidden">
+            {loadError ? (
+              <div className="w-full h-full bg-accent flex items-center justify-center">
+                <span className="font-display font-bold text-white text-lg">OTW</span>
+              </div>
+            ) : art ? (
+              <img src={art} alt="" className="w-full h-full object-cover" />
+            ) : (
+              <div className="w-full h-full bg-gradient-to-br from-primary via-[#b0158f] to-[#6d28d9] flex items-center justify-center">
+                <span className="font-display font-bold text-white text-lg">{initials}</span>
+              </div>
+            )}
           </div>
-          <span className="font-mono text-muted text-sm shrink-0">{data.listeners.toLocaleString()} listening</span>
+
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2 min-w-0">
+              {isPlaying && !isLoading && <EqBars />}
+              <span className="font-display font-semibold text-xl text-white truncate max-[480px]:whitespace-normal max-[480px]:line-clamp-2">
+                {loadError ? "OTW Radio" : displayTitle}
+              </span>
+            </div>
+            <div className="font-sans text-[15px] text-[#a3a3ad] truncate mt-0.5">
+              {loadError ? "Connecting..." : displayArtist}
+            </div>
+            <div className="font-sans text-[13px] text-[#6f6f78] truncate mt-0.5">{blockName}</div>
+          </div>
+
+          <PlayControl isPlaying={isPlaying} isLoading={isLoading} onToggle={onTogglePlay} disabled={playDisabled} />
         </div>
 
         <div className="p-4 space-y-4">
