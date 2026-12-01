@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Play, Pause, Loader2 } from "lucide-react";
 import { createClient } from "@/integrations/supabase/client";
 import { VibezMap } from "@/components/vibez/VibezMap";
 import type { VibezCity, VibezVenue } from "@/components/vibez/VibezMap";
@@ -37,18 +36,13 @@ interface VibezMapApiResponse {
 }
 
 interface VibezPanelProps {
-  nowPlaying?: { title: string; artist: string; id?: string; art?: string };
+  nowPlaying?: { title: string; artist: string; id?: string };
   isLive?: boolean;
   liveTitle?: string;
   myCity?: string;
   stationTitle?: string;
   forceSize?: "mini" | "card" | "stage" | "auto";
   className?: string;
-  isPlaying?: boolean;
-  isLoading?: boolean;
-  onTogglePlay?: () => void;
-  playDisabled?: boolean;
-  loadError?: boolean;
 }
 
 const CATEGORIES_CACHE_KEY = "otw_vibez_meta";
@@ -67,55 +61,20 @@ function moodColorFor(mood: MoodKey | null, vibes: VibeCategory[], alpha?: numbe
   return moodHsl(match.color_hsl, alpha);
 }
 
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "OTW";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[1][0]).toUpperCase();
-}
+function GlobeFlash({ color, onDone }: { color: string; onDone: () => void }) {
+  const [faded, setFaded] = useState(false);
 
-function EqBars() {
-  return (
-    <span className="inline-flex items-end gap-[2px] h-3 shrink-0 align-middle">
-      <span className="w-[2px] h-3 bg-primary rounded-full origin-bottom motion-safe:animate-eq-1" />
-      <span className="w-[2px] h-3 bg-primary rounded-full origin-bottom motion-safe:animate-eq-2" />
-      <span className="w-[2px] h-3 bg-primary rounded-full origin-bottom motion-safe:animate-eq-3" />
-    </span>
-  );
-}
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setFaded(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
-function PlayControl({
-  isPlaying,
-  isLoading,
-  onToggle,
-  disabled,
-}: {
-  isPlaying: boolean;
-  isLoading: boolean;
-  onToggle?: () => void;
-  disabled: boolean;
-}) {
-  if (!onToggle) return null;
-  const showPulse = !isPlaying && !isLoading;
   return (
-    <button
-      type="button"
-      onClick={onToggle}
-      disabled={disabled || isLoading}
-      aria-label={isPlaying ? "Pause OTW Radio" : "Play OTW Radio"}
-      className="relative shrink-0 w-14 h-14 max-[480px]:w-12 max-[480px]:h-12 rounded-full bg-primary text-white flex items-center justify-center transition-transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:pointer-events-none"
-    >
-      {showPulse && <span className="absolute inset-0 rounded-full bg-primary motion-safe:animate-pulse-slow" />}
-      <span className="relative z-10 flex items-center justify-center">
-        {isLoading ? (
-          <Loader2 className="h-6 w-6 animate-spin text-white" />
-        ) : isPlaying ? (
-          <Pause className="h-6 w-6 fill-current" />
-        ) : (
-          <Play className="h-6 w-6 ml-0.5 fill-current" />
-        )}
-      </span>
-    </button>
+    <div
+      className="absolute inset-0 pointer-events-none transition-opacity duration-[900ms] ease-out z-10"
+      style={{ backgroundColor: color, opacity: faded ? 0 : 0.5 }}
+      onTransitionEnd={onDone}
+    />
   );
 }
 
@@ -127,11 +86,6 @@ export function VibezPanel({
   stationTitle = "OTW Playlist",
   forceSize = "auto",
   className,
-  isPlaying = false,
-  isLoading = false,
-  onTogglePlay,
-  playDisabled = false,
-  loadError = false,
 }: VibezPanelProps) {
   const [supabase] = useState(() => createClient());
   const [data, setData] = useState<VibezMapApiResponse | null>(null);
@@ -181,10 +135,6 @@ export function VibezPanel({
       clearInterval(interval);
     };
   }, [isLiveProp, liveTitleProp]);
-
-  useEffect(() => {
-    if (nowPlaying) setTrack({ title: nowPlaying.title, artist: nowPlaying.artist });
-  }, [nowPlaying]);
 
   useEffect(() => {
     if (myCityProp) {
@@ -313,71 +263,31 @@ export function VibezPanel({
     })),
   ];
 
-  const mapWrapClass =
-    size === "mini" ? "flex justify-center" : `mx-auto ${size === "card" ? "max-w-[640px]" : "max-w-2xl"}`;
-  const mapClassName = size === "mini" ? "max-h-[100px] w-auto" : "w-full h-auto";
-
-  const rawTitle = liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : track?.title || "OTW Radio";
-  const rawArtist = liveStatus.isLive ? "Ones To Watch" : track?.artist || "";
-  const displayTitle = rawTitle;
-  const displayArtist = rawArtist && rawArtist !== rawTitle ? rawArtist : "Ones To Watch";
-  const blockName = liveStatus.isLive ? `${stationTitle} \u00b7 ${liveStatus.title || "Live"}` : stationTitle;
-  const art = !liveStatus.isLive ? nowPlaying?.art : undefined;
-  const initials = getInitials(liveStatus.isLive ? displayArtist : track?.artist || track?.title || "OTW");
-
   return (
     <div className={className}>
       <div className="rounded-xl border border-border bg-card overflow-hidden">
-        <div className="flex items-center justify-between px-4 h-[52px] border-b border-[#2a2a2f]">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-border/60">
           <div className="flex items-center gap-2 min-w-0">
-            <img src="/OTWCOLOR_copy.png" alt="OTW" className="h-[26px] w-auto shrink-0" />
-            <span className="font-display font-semibold text-base text-white">Radio</span>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="flex items-center gap-1.5 bg-primary text-white font-mono text-xs rounded-[4px] px-2 py-0.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-white motion-safe:animate-blink-slow" />
-              {liveStatus.isLive ? "LIVE" : "ON AIR"}
+            <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
+              {liveStatus.isLive ? "Live" : "On Air"}
             </span>
-            {data.listeners >= 5 && (
-              <span className="font-mono text-[14px] text-[#a3a3ad]">{data.listeners.toLocaleString()} listening</span>
-            )}
+            <span className="font-sans font-semibold text-foreground text-base truncate">
+              {liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : stationTitle}
+            </span>
           </div>
-        </div>
-
-        <div className="flex items-center gap-4 p-5">
-          <div className="shrink-0 w-[72px] h-[72px] max-[480px]:w-14 max-[480px]:h-14 rounded-[10px] overflow-hidden">
-            {loadError ? (
-              <div className="w-full h-full bg-accent flex items-center justify-center">
-                <span className="font-display font-bold text-white text-lg">OTW</span>
-              </div>
-            ) : art ? (
-              <img src={art} alt="" className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full bg-gradient-to-br from-primary via-[#b0158f] to-[#6d28d9] flex items-center justify-center">
-                <span className="font-display font-bold text-white text-lg">{initials}</span>
-              </div>
-            )}
-          </div>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 min-w-0">
-              {isPlaying && !isLoading && <EqBars />}
-              <span className="font-display font-semibold text-xl text-white truncate max-[480px]:whitespace-normal max-[480px]:line-clamp-2">
-                {loadError ? "OTW Radio" : displayTitle}
-              </span>
-            </div>
-            <div className="font-sans text-[15px] text-[#a3a3ad] truncate mt-0.5">
-              {loadError ? "Connecting..." : displayArtist}
-            </div>
-            <div className="font-sans text-[13px] text-[#6f6f78] truncate mt-0.5">{blockName}</div>
-          </div>
-
-          <PlayControl isPlaying={isPlaying} isLoading={isLoading} onToggle={onTogglePlay} disabled={playDisabled} />
+          <span className="font-mono text-muted text-sm shrink-0">{data.listeners.toLocaleString()} listening</span>
         </div>
 
         <div className="p-4 space-y-4">
-          <div className={mapWrapClass}>
-            <VibezMap size={size} cities={cities} venue={venue} flash={flash} className={mapClassName} />
+          {track?.title && (
+            <p className="font-mono text-xs text-muted truncate">
+              Now playing: <span className="text-foreground">{track.title}</span>
+              {track.artist ? ` — ${track.artist}` : ""}
+            </p>
+          )}
+
+          <div className="relative -mx-4">
+            <VibezMap size={size} cities={cities} venue={venue} flash={flash} />
           </div>
 
           <MoodSplitBar vibes={vibes} counts={data.totals} />

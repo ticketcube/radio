@@ -4,6 +4,7 @@ import { useAudioPlayback } from "@/hooks/useAudioPlayback";
 import { useCompactLayout } from "@/hooks/useCompactLayout";
 import { useIframeAutoResize } from "@/hooks/useIframeAutoResize";
 import { SponsorBanner } from "@/components/player/SponsorBanner";
+import { NowPlayingCard } from "@/components/player/NowPlayingCard";
 import { VibezPanel } from "@/components/vibez/VibezPanel";
 
 function safeUrl(value: string | string[] | undefined): string | null {
@@ -22,7 +23,7 @@ export default function Home() {
     const bannerLink = safeUrl(router.query.link);
 
     const { nowPlaying, loadError } = useNowPlaying();
-    const { isPlaying, isLoading, togglePlay } = useAudioPlayback(nowPlaying?.station.listen_url);
+    const { isPlaying, togglePlay } = useAudioPlayback(nowPlaying?.station.listen_url);
     const isCompact = useCompactLayout();
 
     useIframeAutoResize();
@@ -36,18 +37,26 @@ export default function Home() {
             <div className={`mx-auto w-full ${isCompact ? "h-full flex flex-col justify-between max-w-2xl" : "container px-4 py-8 max-w-6xl"}`}>
                 {!isCompact && <SponsorBanner bannerSrc={bannerSrc} bannerLink={bannerLink} />}
 
-                <div className={isCompact ? "flex-1 min-h-0 overflow-y-auto" : ""}>
-                    <VibezPanel
-                        nowPlaying={song ? { title: song.title, artist: song.artist, art: song.art } : undefined}
+                <div className={`${isCompact ? "flex-1 flex flex-col min-h-0 space-y-2" : "space-y-6"}`}>
+                    <NowPlayingCard
+                        song={song}
                         isLive={isLive}
-                        liveTitle={streamerName}
-                        forceSize={isCompact ? "mini" : "auto"}
-                        isPlaying={isPlaying}
-                        isLoading={isLoading}
-                        onTogglePlay={togglePlay}
-                        playDisabled={!nowPlaying}
+                        streamerName={streamerName}
                         loadError={loadError}
+                        isPlaying={isPlaying}
+                        onTogglePlay={togglePlay}
+                        disabled={!nowPlaying}
+                        compact={isCompact}
                     />
+
+                    <div className={isCompact ? "flex-1 min-h-0 overflow-y-auto" : ""}>
+                        <VibezPanel
+                            nowPlaying={song ? { title: song.title, artist: song.artist } : undefined}
+                            isLive={isLive}
+                            liveTitle={streamerName}
+                            forceSize={isCompact ? "mini" : "auto"}
+                        />
+                    </div>
                 </div>
             </div>
         </div>

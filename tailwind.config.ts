@@ -87,36 +87,11 @@ const config: Config = {
   				to: {
   					height: '0'
   				}
-  			},
-  			'eq-bounce-1': {
-  				'0%, 100%': { transform: 'scaleY(0.35)' },
-  				'50%': { transform: 'scaleY(1)' }
-  			},
-  			'eq-bounce-2': {
-  				'0%, 100%': { transform: 'scaleY(1)' },
-  				'50%': { transform: 'scaleY(0.3)' }
-  			},
-  			'eq-bounce-3': {
-  				'0%, 100%': { transform: 'scaleY(0.55)' },
-  				'50%': { transform: 'scaleY(0.9)' }
-  			},
-  			'blink-slow': {
-  				'0%, 100%': { opacity: '1' },
-  				'50%': { opacity: '0.25' }
-  			},
-  			'crimson-pulse': {
-  				'0%': { transform: 'scale(1)', opacity: '0.55' },
-  				'100%': { transform: 'scale(1.45)', opacity: '0' }
   			}
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out',
-  			'eq-1': 'eq-bounce-1 0.9s ease-in-out infinite',
-  			'eq-2': 'eq-bounce-2 0.7s ease-in-out infinite',
-  			'eq-3': 'eq-bounce-3 1.1s ease-in-out infinite',
-  			'blink-slow': 'blink-slow 2s ease-in-out infinite',
-  			'pulse-slow': 'crimson-pulse 2s ease-out infinite'
+  			'accordion-up': 'accordion-up 0.2s ease-out'
   		}
   	}
   },
