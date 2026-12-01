@@ -272,113 +272,113 @@ export function VibezPanel({
     })),
   ];
 
-    const isStationId =
-        !track?.title ||
-        track.title === stationTitle ||
-        /ones\s*to\s*watch/i.test(track?.artist ?? "");
+ const isStationId =
+  !track?.title ||
+  track.title === stationTitle ||
+  /ones\s*to\s*watch/i.test(track?.artist ?? "");
 
-    const title = liveStatus.isLive
-        ? liveStatus.title || data.live?.venue || "Live DJ"
-        : isStationId ? "OTW Playlist" : track!.title;
+const title = liveStatus.isLive
+  ? liveStatus.title || data.live?.venue || "Live DJ"
+  : isStationId ? "OTW Playlist" : track!.title;
 
-    const subtitle = liveStatus.isLive
-        ? data.live?.artist || ""
-        : isStationId ? `${stationTitle} mix` : track?.artist || "";
+const subtitle = liveStatus.isLive
+  ? data.live?.artist || ""
+  : isStationId ? `${stationTitle} mix` : track?.artist || "";
 
-    const blockLine = !liveStatus.isLive && !isStationId ? stationTitle : "";
-    const art: string | undefined = !isStationId ? (track as any)?.art : undefined;
+const blockLine = !liveStatus.isLive && !isStationId ? stationTitle : "";
+const art: string | undefined = !isStationId ? (track as any)?.art : undefined;
 
-    // ---------- return ----------
-    return (
-        <div className={className}>
-            <div className="rounded-xl border border-border bg-card overflow-hidden">
-                {/* Row 1: station bar (OTW branding) */}
-                <div className="flex items-center justify-between gap-3 px-6 h-14 border-b border-border/60">
-                    <div className="flex items-center gap-2 min-w-0">
-                        {/* OTWBlack.svg is black; brightness-0 invert makes it white on the dark card */}
-                        <img
-                            src="/OTWBlack.svg"
-                            alt="Ones To Watch"
-                            className="h-7 w-auto shrink-0 brightness-0 invert"
-                        />
-                        <span className="font-display font-semibold text-foreground text-base">Radio</span>
-                    </div>
-                    <div className="flex items-center gap-3 shrink-0">
-                        <span className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground font-mono text-[11px] font-bold uppercase tracking-wide rounded px-2 py-1">
-                            <span className="h-1.5 w-1.5 rounded-full bg-white motion-safe:animate-pulse" />
-                            {liveStatus.isLive ? "Live" : "On Air"}
-                        </span>
-                        {data.listeners >= 5 && (
-                            <span className="font-mono text-muted text-xs sm:text-sm whitespace-nowrap">
-                                {data.listeners.toLocaleString()} listening
-                            </span>
-                        )}
-                    </div>
-                </div>
-
-                <div className="p-6 space-y-5">
-                    {/* Row 2: now playing */}
-                    <div className="flex items-center gap-4">
-                        {art ? (
-                            <img
-                                src={art}
-                                alt=""
-                                className="h-14 w-14 sm:h-[72px] sm:w-[72px] rounded-[10px] object-cover shrink-0"
-                            />
-                        ) : (
-                            <div className="h-14 w-14 sm:h-[72px] sm:w-[72px] rounded-[10px] shrink-0 grid place-items-center bg-gradient-to-br from-primary via-fuchsia-700 to-indigo-900 font-display font-bold text-white text-2xl">
-                                {title.charAt(0)}
-                            </div>
-                        )}
-
-                        <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2 min-w-0">
-                                {isPlaying && <EqualizerBars />}
-                                <h2 className="font-display font-semibold text-foreground text-lg sm:text-xl leading-tight truncate">
-                                    {title}
-                                </h2>
-                            </div>
-                            {subtitle && (
-                                <p className="font-sans text-muted text-sm sm:text-[15px] truncate mt-0.5">{subtitle}</p>
-                            )}
-                            {blockLine && (
-                                <p className="font-sans text-muted/70 text-xs sm:text-[13px] truncate mt-0.5">{blockLine}</p>
-                            )}
-                        </div>
-
-                        {onTogglePlay && (
-                            <PlayButton
-                                state={isLoadingAudio ? "loading" : isPlaying ? "playing" : "stopped"}
-                                onClick={onTogglePlay}
-                                disabled={playDisabled}
-                            />
-                        )}
-                    </div>
-
-                    {/* Vibez */}
-                    <div className="mx-auto w-full max-w-[640px]">
-                        <VibezMap size={size} cities={cities} venue={venue} flash={flash} />
-                    </div>
-
-                    <MoodSplitBar vibes={vibes} counts={data.totals} />
-
-                    <VibezButtons
-                        nowPlaying={nowPlaying}
-                        totals={data.totals}
-                        vibes={vibes}
-                        onTap={(vibe) => setFlash({ color: moodHsl(vibe.color_hsl), id: Date.now() })}
-                    />
-
-                    {liveStatus.isLive && (
-                        <div className="flex items-center justify-center gap-2 flex-wrap">
-                            <span className="font-display font-semibold text-foreground text-sm">Vibez</span>
-                            <span className="font-sans text-muted text-sm">brought to you by</span>
-                            <span className="font-mono font-bold text-foreground text-xs uppercase tracking-wide border border-border rounded px-2.5 py-1">
-                                {data.live?.sponsor || "SPONSOR"}
-                            </span>
-                        </div>
-                    )}
-                </div>
-            </div>
+// ---------- return ----------
+return (
+  <div className={className}>
+    <div className="rounded-xl border border-border bg-card overflow-hidden">
+      {/* Row 1: station bar (OTW branding) */}
+      <div className="flex items-center justify-between gap-3 px-6 h-14 border-b border-border/60">
+        <div className="flex items-center gap-2 min-w-0">
+          {/* OTWBlack.svg is black; brightness-0 invert makes it white on the dark card */}
+          <img
+            src="/OTWBlack.svg"
+            alt="Ones To Watch"
+            className="h-7 w-auto shrink-0 brightness-0 invert"
+          />
+          <span className="font-display font-semibold text-foreground text-base">Radio</span>
         </div>
-    );
+        <div className="flex items-center gap-3 shrink-0">
+          <span className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground font-mono text-[11px] font-bold uppercase tracking-wide rounded px-2 py-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-white motion-safe:animate-pulse" />
+            {liveStatus.isLive ? "Live" : "On Air"}
+          </span>
+          {data.listeners >= 5 && (
+            <span className="font-mono text-muted text-xs sm:text-sm whitespace-nowrap">
+              {data.listeners.toLocaleString()} listening
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div className="p-6 space-y-5">
+        {/* Row 2: now playing */}
+        <div className="flex items-center gap-4">
+          {art ? (
+            <img
+              src={art}
+              alt=""
+              className="h-14 w-14 sm:h-[72px] sm:w-[72px] rounded-[10px] object-cover shrink-0"
+            />
+          ) : (
+            <div className="h-14 w-14 sm:h-[72px] sm:w-[72px] rounded-[10px] shrink-0 grid place-items-center bg-gradient-to-br from-primary via-fuchsia-700 to-indigo-900 font-display font-bold text-white text-2xl">
+              {title.charAt(0)}
+            </div>
+          )}
+
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2 min-w-0">
+              {isPlaying && <EqualizerBars />}
+              <h2 className="font-display font-semibold text-foreground text-lg sm:text-xl leading-tight truncate">
+                {title}
+              </h2>
+            </div>
+            {subtitle && (
+              <p className="font-sans text-muted text-sm sm:text-[15px] truncate mt-0.5">{subtitle}</p>
+            )}
+            {blockLine && (
+              <p className="font-sans text-muted/70 text-xs sm:text-[13px] truncate mt-0.5">{blockLine}</p>
+            )}
+          </div>
+
+          {onTogglePlay && (
+            <PlayButton
+              state={isLoadingAudio ? "loading" : isPlaying ? "playing" : "stopped"}
+              onClick={onTogglePlay}
+              disabled={playDisabled}
+            />
+          )}
+        </div>
+
+        {/* Vibez */}
+        <div className="mx-auto w-full max-w-[640px]">
+          <VibezMap size={size} cities={cities} venue={venue} flash={flash} />
+        </div>
+
+        <MoodSplitBar vibes={vibes} counts={data.totals} />
+
+        <VibezButtons
+          nowPlaying={nowPlaying}
+          totals={data.totals}
+          vibes={vibes}
+          onTap={(vibe) => setFlash({ color: moodHsl(vibe.color_hsl), id: Date.now() })}
+        />
+
+        {liveStatus.isLive && (
+          <div className="flex items-center justify-center gap-2 flex-wrap">
+            <span className="font-display font-semibold text-foreground text-sm">Vibez</span>
+            <span className="font-sans text-muted text-sm">brought to you by</span>
+            <span className="font-mono font-bold text-foreground text-xs uppercase tracking-wide border border-border rounded px-2.5 py-1">
+              {data.live?.sponsor || "SPONSOR"}
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+);
