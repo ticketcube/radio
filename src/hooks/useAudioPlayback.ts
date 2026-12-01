@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 export function useAudioPlayback(listenUrl?: string) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -23,15 +24,19 @@ export function useAudioPlayback(listenUrl?: string) {
     if (isPlaying) {
       audioRef.current.pause();
       setIsPlaying(false);
-    } else {
-      try {
-        await audioRef.current.play();
-        setIsPlaying(true);
-      } catch (err) {
-        console.error("Failed to play:", err);
-      }
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      await audioRef.current.play();
+      setIsPlaying(true);
+    } catch (err) {
+      console.error("Failed to play:", err);
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  return { isPlaying, togglePlay };
+  return { isPlaying, isLoading, togglePlay };
 }

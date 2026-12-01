@@ -50,6 +50,48 @@
   .animate-pulse-dot {
     animation: pulse-dot 2s ease-in-out infinite;
   }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    70%, 100% {
+      transform: scale(1.4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes eq-bar-1 {
+    0%, 100% { height: 30%; }
+    50% { height: 100%; }
+  }
+
+  @keyframes eq-bar-2 {
+    0%, 100% { height: 60%; }
+    50% { height: 20%; }
+  }
+
+  @keyframes eq-bar-3 {
+    0%, 100% { height: 45%; }
+    50% { height: 85%; }
+  }
+
+  .animate-pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-eq-bar-1 {
+    animation: eq-bar-1 0.9s ease-in-out infinite;
+  }
+
+  .animate-eq-bar-2 {
+    animation: eq-bar-2 1.1s ease-in-out infinite;
+  }
+
+  .animate-eq-bar-3 {
+    animation: eq-bar-3 0.8s ease-in-out infinite;
+  }
 }
 
 @layer base {

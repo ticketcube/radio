@@ -6,6 +6,7 @@ import { VibezButtons } from "@/components/vibez/VibezButtons";
 import type { VibeCategory } from "@/components/vibez/VibezButtons";
 import { MoodSplitBar } from "@/components/vibez/MoodSplitBar";
 import { moodHsl } from "@/lib/moodColor";
+import { PlayButton, EqualizerBars } from "@/components/player/PlayButton";
 
 type MoodKey = "cozy" | "party" | "reflection" | "focus";
 
@@ -43,6 +44,10 @@ interface VibezPanelProps {
   stationTitle?: string;
   forceSize?: "mini" | "card" | "stage" | "auto";
   className?: string;
+  isPlaying?: boolean;
+  isLoadingAudio?: boolean;
+  onTogglePlay?: () => void;
+  playDisabled?: boolean;
 }
 
 const CATEGORIES_CACHE_KEY = "otw_vibez_meta";
@@ -86,6 +91,10 @@ export function VibezPanel({
   stationTitle = "OTW Playlist",
   forceSize = "auto",
   className,
+  isPlaying = false,
+  isLoadingAudio = false,
+  onTogglePlay,
+  playDisabled = false,
 }: VibezPanelProps) {
   const [supabase] = useState(() => createClient());
   const [data, setData] = useState<VibezMapApiResponse | null>(null);
@@ -266,16 +275,31 @@ export function VibezPanel({
   return (
     <div className={className}>
       <div className="rounded-xl border border-border bg-card overflow-hidden">
-        <div className="flex items-center justify-between px-4 py-3 border-b border-border/60">
-          <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-border/60">
+          <img
+            src="/OTWCOLOR_copy.png"
+            alt="OTW Radio"
+            className="h-9 w-9 rounded-full object-cover shrink-0"
+          />
+          <div className="flex items-center gap-2 min-w-0 flex-1">
             <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
               {liveStatus.isLive ? "Live" : "On Air"}
             </span>
+            {isPlaying && <EqualizerBars />}
             <span className="font-sans font-semibold text-foreground text-base truncate">
               {liveStatus.isLive ? liveStatus.title || data.live?.venue || "Live DJ" : stationTitle}
             </span>
           </div>
-          <span className="font-mono text-muted text-sm shrink-0">{data.listeners.toLocaleString()} listening</span>
+          <span className="font-mono text-muted text-sm shrink-0 hidden sm:inline">
+            {data.listeners.toLocaleString()} listening
+          </span>
+          {onTogglePlay && (
+            <PlayButton
+              state={isLoadingAudio ? "loading" : isPlaying ? "playing" : "stopped"}
+              onClick={onTogglePlay}
+              disabled={playDisabled}
+            />
+          )}
         </div>
 
         <div className="p-4 space-y-4">
