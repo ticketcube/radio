@@ -277,7 +277,8 @@ export function VibezPanel({
       <div className="rounded-xl border border-border bg-card overflow-hidden">
         <div className="flex items-center gap-3 px-4 py-3 border-b border-border/60">
           <img
-            src="/OTWCOLOR_copy.png"
+                      src="/OTWBlack.svg
+"
             alt="OTW Radio"
             className="h-9 w-9 rounded-full object-cover shrink-0"
           />
