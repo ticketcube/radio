@@ -7,6 +7,8 @@ import type { VibeCategory } from "@/components/vibez/VibezButtons";
 import { MoodSplitBar } from "@/components/vibez/MoodSplitBar";
 import { moodHsl } from "@/lib/moodColor";
 import { PlayButton, EqualizerBars } from "@/components/player/PlayButton";
+import { ScheduleCard } from "@/pages/embed/schedule";
+import { ChevronDown } from "lucide-react";
 
 type MoodKey = "cozy" | "party" | "reflection" | "focus";
 
@@ -109,6 +111,7 @@ export function VibezPanel({
     nowPlaying ? { title: nowPlaying.title, artist: nowPlaying.artist } : null
   );
   const [flash, setFlash] = useState<{ color: string; id: number } | null>(null);
+  const [showSchedule, setShowSchedule] = useState(false);
 
   useEffect(() => {
     if (isLiveProp !== undefined) {
@@ -327,13 +330,29 @@ export function VibezPanel({
             onTap={(vibe) => setFlash({ color: moodHsl(vibe.color_hsl), id: Date.now() })}
           />
 
-          <div className="flex items-center justify-center gap-2 pt-1 flex-wrap">
-            <span className="font-sans font-bold text-foreground text-sm">Tap Your Vibez</span>
+          <button
+            type="button"
+            onClick={() => setShowSchedule((v) => !v)}
+            aria-expanded={showSchedule}
+            className="w-full flex items-center justify-center gap-2 pt-1 flex-wrap cursor-pointer group"
+          >
+            <span className="font-sans font-bold text-foreground text-sm group-hover:text-primary transition-colors">
+              Upcoming Vibez
+            </span>
             <span className="font-sans text-muted text-sm">brought to you by</span>
-            <span className="font-mono font-bold text-foreground text-xs uppercase tracking-wide border border-border rounded px-2.5 py-1">
+            <span className="font-mono font-bold text-foreground text-xs uppercase tracking-wide border border-border rounded px-2.5 py-1 group-hover:border-primary transition-colors">
               {data.live?.sponsor || "SPONSOR"}
             </span>
-          </div>
+            <ChevronDown
+              className={`h-4 w-4 text-muted transition-transform duration-200 ${showSchedule ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          {showSchedule && (
+            <div className="pt-1 animate-in fade-in slide-in-from-top-2 duration-300">
+              <ScheduleCard />
+            </div>
+          )}
         </div>
       </div>
     </div>
