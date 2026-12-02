@@ -159,7 +159,7 @@ export function ScheduleCard() {
                         </div>
                     ) : tab === "today" ? (
                         schedule.today.length === 0 ? (
-                            <div className="text-muted text-xs">No schedule for today.</div>
+                            <div className="text-muted text-xs"> #nowwatching live.</div>
                         ) : (
                             <ul className="space-y-1">
                                 {schedule.today.map((item, i) => (
