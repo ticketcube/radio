@@ -135,7 +135,7 @@ export function Schedule() {
           {schedule.today.length === 0 ? (
             <div className="text-center py-12 text-gray-500">
               <Radio className="w-12 h-12 mx-auto mb-3 opacity-30" />
-              <p>No schedule available for today</p>
+              <p>#nowwatching weekly playlist</p>
             </div>
           ) : (
             schedule.today.map((item, index) => (
