@@ -140,10 +140,10 @@ export function ScheduleCard() {
 
             <div className="flex gap-1 mb-3" role="tablist">
                 <button type="button" role="tab" aria-selected={tab === "today"} className={tabClass("today")} onClick={() => setTab("today")}>
-                    Today
+                    NOW
                 </button>
                 <button type="button" role="tab" aria-selected={tab === "week"} className={tabClass("week")} onClick={() => setTab("week")}>
-                    This Week
+                    UPCOMING
                 </button>
             </div>
 
