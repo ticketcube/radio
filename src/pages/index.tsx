@@ -32,22 +32,20 @@ export default function Home() {
     const streamerName = nowPlaying?.live?.streamer_name;
 
     return (
-        <div className={`bg-background ${isCompact ? "h-screen overflow-hidden p-2" : "min-h-screen"}`}>
-            <div className={`mx-auto w-full ${isCompact ? "h-full flex flex-col justify-between max-w-2xl" : "container px-4 py-8 max-w-6xl"}`}>
+        <div className={`bg-background ${isCompact ? "p-2" : "min-h-screen"}`}>
+            <div className={`mx-auto w-full ${isCompact ? "max-w-2xl" : "container px-4 py-8 max-w-6xl"}`}>
                 {!isCompact && <SponsorBanner bannerSrc={bannerSrc} bannerLink={bannerLink} />}
 
-                <div className={isCompact ? "flex-1 min-h-0" : ""}>
-                    <VibezPanel
-                        nowPlaying={song ? { title: song.title, artist: song.artist } : undefined}
-                        isLive={isLive}
-                        liveTitle={streamerName}
-                        forceSize={isCompact ? "mini" : "auto"}
-                        isPlaying={isPlaying}
-                        isLoadingAudio={isLoading}
-                        onTogglePlay={togglePlay}
-                        playDisabled={!nowPlaying}
-                    />
-                </div>
+                <VibezPanel
+                    nowPlaying={song ? { title: song.title, artist: song.artist } : undefined}
+                    isLive={isLive}
+                    liveTitle={streamerName}
+                    forceSize={isCompact ? "mini" : "auto"}
+                    isPlaying={isPlaying}
+                    isLoadingAudio={isLoading}
+                    onTogglePlay={togglePlay}
+                    playDisabled={!nowPlaying}
+                />
             </div>
         </div>
     );
