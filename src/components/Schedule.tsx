@@ -215,7 +215,7 @@ export function Schedule() {
                   </div>
 
                   {daySchedule.length === 0 ? (
-                    <p className="text-sm text-gray-500 italic ml-1">No scheduled programming</p>
+                    <p className="text-sm text-gray-500 italic ml-1">#nowwatching weekly playlist</p>
                   ) : (
                     <div className="space-y-2">
                       {daySchedule.map((item, index) => (
