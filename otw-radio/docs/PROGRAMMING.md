@@ -2,7 +2,7 @@
 
 The machine-readable version is `config/schedule.json`. Change the grid there and both the sync service and the site follow.
 
-## Daily grid (every day, station time zone America/New_York, to confirm)
+## Daily grid (every day, station time zone America/Los_Angeles)
 
 | Time | Block | How it airs |
 | --- | --- | --- |

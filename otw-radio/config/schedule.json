@@ -3,7 +3,7 @@
   "station": {
     "name": "OTW Radio",
     "shortcode": "otw_radio",
-    "timezone": "America/New_York"
+    "timezone": "America/Los_Angeles"
   },
   "daily": [
     { "start": "0000", "end": "1000", "block": "otw_playlist" },

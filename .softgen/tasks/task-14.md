@@ -18,7 +18,7 @@ Locked decisions (user confirmed):
 
 UTC anchors taken directly from the reference image's London/UTC column (the one unambiguous data point): EMEA live 18:00 UTC, Americas live 02:00 UTC, APAC live 10:00 UTC. Features/Playlist offset 2h before Live per desk.
 
-Known bug found during review (separate from this task, flag to user before fixing): `otw-radio/config/schedule.json` declares station timezone `America/New_York`, but `src/pages/api/schedule.ts` hardcodes `America/Los_Angeles` for all display parsing — timezone source of truth is ambiguous.
+Known bug found during review, now resolved: user confirmed America/Los_Angeles is the correct station timezone (not America/New_York). `otw-radio/config/schedule.json` `station.timezone` updated to match `src/pages/api/schedule.ts`.
 
 Already done this session:
 - `otw-radio/config/schedule.json`: added `desks` block (3 desk UTC anchors + placeholder host names), kept existing `daily`/`blocks`/`features` untouched.
@@ -32,7 +32,7 @@ Already done this session:
 - [ ] Create `src/pages/schedule.tsx` (or integrate into existing `/embed/schedule` + a new public page) rendering `DeskSchedule` + existing today/week `Schedule` component
 - [ ] Add nav link to the new schedule page from `Layout.tsx` if not already present
 - [ ] Update `otw-radio/docs/PROGRAMMING.md` with the desk model explanation (one stream, three display anchors)
-- [ ] Resolve and document the America/New_York vs America/Los_Angeles timezone mismatch between `schedule.json` and `api/schedule.ts` (ask user which is the real station timezone before changing `api/schedule.ts`)
+- [x] Resolve the America/New_York vs America/Los_Angeles timezone mismatch — confirmed America/Los_Angeles is correct, config updated to match
 - [ ] Review AzuraCast scheduling APIs actually in use (`/api/station/{id}/schedule`, `/api/station/{id}/streamers`, `/api/station/{id}/streamer/{id}`) and confirm no additional AzuraCast schedule endpoints are needed for the desk display (display-only, no new AzuraCast writes expected)
 
 ## Acceptance
