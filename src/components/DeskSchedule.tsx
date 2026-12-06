@@ -55,10 +55,11 @@ function DeskColumnSkeleton() {
 
 export function DeskSchedule() {
   const [mounted, setMounted] = useState(false);
+  const [, setTick] = useState(0);
 
   useEffect(() => {
     setMounted(true);
-    const interval = setInterval(() => setMounted((m) => m), 60000);
+    const interval = setInterval(() => setTick((t) => t + 1), 60000);
     return () => clearInterval(interval);
   }, []);
 
