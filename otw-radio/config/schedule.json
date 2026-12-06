@@ -1,5 +1,5 @@
 {
-  "$comment": "Source of truth for the OTW Radio grid. The sync service builds AzuraCast playlists from this file and the site renders its schedule page from it. Times are 24h HHMM in the station time zone.",
+  "$comment": "Source of truth for the OTW Radio grid. The sync service builds AzuraCast playlists from this file and the site renders its schedule page from it. Times in `daily` are 24h HHMM in the station time zone. Times in `desks` are 24h HH:MM UTC — AzuraCast remains a single station/single stream; `desks` is a display concept layered on top so the same Features/Playlist/Live shape appears timed to each region's evening.",
   "station": {
     "name": "OTW Radio",
     "shortcode": "otw_radio",
@@ -37,5 +37,38 @@
     "5": { "slug": "artist-interview", "title": "Artist Interview", "description": "One long-form artist interview." },
     "6": { "slug": "live-from-the-rooftop", "title": "Live From the Rooftop", "description": "Proposed. Session performances from the OTW series.", "proposed": true },
     "7": { "slug": "best-of-the-week", "title": "Best of the Week", "description": "Proposed. Repeats of the weekday features.", "proposed": true }
+  },
+  "desks": {
+    "$comment": "Mockup/display model only — one AzuraCast stream, one global schedule. Each desk repeats the same OTW Weekly Feature -> Playlist -> Live shape at a different UTC anchor so Live lands in that region's evening. liveHostName values are placeholders pending real DJ roster assignment via user_profiles.azuracast_streamer_username.",
+    "shape": { "featuresHours": 2, "playlistHours": 2, "liveHours": 3 },
+    "list": [
+      {
+        "id": "emea",
+        "label": "Europe & Africa Desk",
+        "displayTimezone": "Europe/London",
+        "featuresStartUTC": "13:00",
+        "playlistStartUTC": "15:00",
+        "liveStartUTC": "18:00",
+        "liveHostName": "DJ Nova (placeholder — confirm roster)"
+      },
+      {
+        "id": "americas",
+        "label": "Americas Desk",
+        "displayTimezone": "America/New_York",
+        "featuresStartUTC": "21:00",
+        "playlistStartUTC": "23:00",
+        "liveStartUTC": "02:00",
+        "liveHostName": "DJ Calloway (placeholder — confirm roster)"
+      },
+      {
+        "id": "apac",
+        "label": "Asia-Pacific Desk",
+        "displayTimezone": "Asia/Singapore",
+        "featuresStartUTC": "05:00",
+        "playlistStartUTC": "07:00",
+        "liveStartUTC": "10:00",
+        "liveHostName": "DJ Yuki (placeholder — confirm roster)"
+      }
+    ]
   }
 }
