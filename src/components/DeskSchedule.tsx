@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Radio } from "lucide-react";
-import { DESKS, isDeskLiveNow, formatUTCTimeInZone, type DeskDefinition } from "@/lib/desks";
+import { DESKS, isDeskLiveNow, formatLATimeInZone, type DeskDefinition } from "@/lib/desks";
 
 interface DeskColumnProps {
   desk: DeskDefinition;
@@ -27,16 +27,16 @@ function DeskColumn({ desk, live }: DeskColumnProps) {
       <dl className="space-y-3 font-mono text-sm">
         <div className="flex justify-between items-baseline">
           <dt className="text-muted uppercase tracking-wide text-xs">Features</dt>
-          <dd className="text-foreground">{formatUTCTimeInZone(desk.featuresStartUTC, desk.displayTimezone)}</dd>
+          <dd className="text-foreground">{formatLATimeInZone(desk.featuresStartLA, desk.displayTimezone)}</dd>
         </div>
         <div className="flex justify-between items-baseline">
           <dt className="text-muted uppercase tracking-wide text-xs">Playlist</dt>
-          <dd className="text-foreground">{formatUTCTimeInZone(desk.playlistStartUTC, desk.displayTimezone)}</dd>
+          <dd className="text-foreground">{formatLATimeInZone(desk.playlistStartLA, desk.displayTimezone)}</dd>
         </div>
         <div className="flex justify-between items-baseline">
           <dt className={`uppercase tracking-wide text-xs ${live ? "text-primary" : "text-muted"}`}>Live</dt>
           <dd className={live ? "text-primary font-semibold" : "text-foreground"}>
-            {formatUTCTimeInZone(desk.liveStartUTC, desk.displayTimezone)}
+            {formatLATimeInZone(desk.liveStartLA, desk.displayTimezone)}
           </dd>
         </div>
       </dl>

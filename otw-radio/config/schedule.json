@@ -39,35 +39,35 @@
     "7": { "slug": "best-of-the-week", "title": "Best of the Week", "description": "Proposed. Repeats of the weekday features.", "proposed": true }
   },
   "desks": {
-    "$comment": "Mockup/display model only — one AzuraCast stream, one global schedule. Each desk repeats the same OTW Weekly Feature -> Playlist -> Live shape at a different UTC anchor so Live lands in that region's evening. liveHostName values are placeholders pending real DJ roster assignment via user_profiles.azuracast_streamer_username.",
-    "shape": { "featuresHours": 2, "playlistHours": 2, "liveHours": 3 },
+    "$comment": "Mockup/display model only — one AzuraCast stream, one global schedule. Times below are 24h HH:MM in America/Los_Angeles (station home time zone), matching otw-live-dj-schedule.md. Each desk repeats the same Features -> Playlist (3hr) -> Live (3hr) shape so Live lands in that region's evening; the site converts LA time to each displayTimezone with DST awareness. liveHostName values are placeholders pending the 18-host roster in otw-live-dj-schedule.md.",
+    "shape": { "featuresHours": 2, "playlistHours": 3, "liveHours": 3 },
     "list": [
       {
         "id": "emea",
         "label": "Europe & Africa Desk",
         "displayTimezone": "Europe/London",
-        "featuresStartUTC": "13:00",
-        "playlistStartUTC": "15:00",
-        "liveStartUTC": "18:00",
-        "liveHostName": "DJ Nova (placeholder — confirm roster)"
+        "featuresStartLA": "05:00",
+        "playlistStartLA": "07:00",
+        "liveStartLA": "10:00",
+        "liveHostName": "Host roster pending — see otw-live-dj-schedule.md"
       },
       {
         "id": "americas",
         "label": "Americas Desk",
         "displayTimezone": "America/New_York",
-        "featuresStartUTC": "21:00",
-        "playlistStartUTC": "23:00",
-        "liveStartUTC": "02:00",
-        "liveHostName": "DJ Calloway (placeholder — confirm roster)"
+        "featuresStartLA": "13:00",
+        "playlistStartLA": "15:00",
+        "liveStartLA": "18:00",
+        "liveHostName": "Host roster pending — see otw-live-dj-schedule.md"
       },
       {
         "id": "apac",
         "label": "Asia-Pacific Desk",
-        "displayTimezone": "Asia/Singapore",
-        "featuresStartUTC": "05:00",
-        "playlistStartUTC": "07:00",
-        "liveStartUTC": "10:00",
-        "liveHostName": "DJ Yuki (placeholder — confirm roster)"
+        "displayTimezone": "Australia/Sydney",
+        "featuresStartLA": "21:00",
+        "playlistStartLA": "23:00",
+        "liveStartLA": "02:00",
+        "liveHostName": "Host roster pending — see otw-live-dj-schedule.md"
       }
     ]
   }

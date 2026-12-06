@@ -32,15 +32,17 @@ Real live shows (studio or venue) come in through AzuraCast's live DJ input (Str
 
 ## Global desks (display model)
 
-The site shows a 3-column "desk" grid (Europe & Africa, Americas, Asia-Pacific) on `/schedule`. This is a display concept only — AzuraCast still runs ONE station and ONE stream. Each desk repeats the same Features -> Playlist -> Live shape at a different UTC anchor so Live lands in that region's evening:
+The site shows a 3-column "desk" grid (Europe & Africa, Americas, Asia-Pacific) on `/schedule`. This is a display concept only — AzuraCast still runs ONE station and ONE stream, scheduled in America/Los_Angeles (station home time zone). Each desk repeats the same Features (2hr) -> Playlist (3hr) -> Live (3hr) shape at a different LA-time anchor so Live lands in that region's evening:
 
-| Desk | Features (UTC) | Playlist (UTC) | Live (UTC) | Display timezone |
-| --- | --- | --- | --- | --- |
-| Europe & Africa | 13:00 | 15:00 | 18:00 | Europe/London |
-| Americas | 21:00 | 23:00 | 02:00 | America/New_York |
-| Asia-Pacific | 05:00 | 07:00 | 10:00 | Asia/Singapore |
+| Desk | Features (LA) | Playlist (LA) | Live (LA) | Live in local time (winter) | Display timezone |
+| --- | --- | --- | --- | --- | --- |
+| Europe & Africa | 05:00 | 07:00 | 10:00-13:00 | 6-9pm London | Europe/London |
+| Americas | 13:00 | 15:00 | 18:00-21:00 | 9pm-midnight New York | America/New_York |
+| Asia-Pacific | 21:00 | 23:00 | 02:00-05:00 (next LA day) | 9pm-midnight Sydney | Australia/Sydney |
 
-Defined in `config/schedule.json` under `desks`, mirrored in the site at `src/lib/desks.ts`. Host names there are placeholders pending real roster assignment via `user_profiles.azuracast_streamer_username`.
+Daylight saving note: the schedule always follows LA clocks and never shifts. Other cities' local clock times shift around their own DST changes relative to LA — see `otw-live-dj-schedule.md` for the exact gap weeks.
+
+Defined in `config/schedule.json` under `desks`, mirrored in the site at `src/lib/desks.ts`. Host names there are placeholders pending the 18-host roster described in `otw-live-dj-schedule.md`.
 
 ## Licensing rules that affect programming
 
