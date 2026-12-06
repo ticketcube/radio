@@ -1,5 +1,5 @@
 {
-  "$comment": "Source of truth for the OTW Radio grid. The sync service builds AzuraCast playlists from this file and the site renders its schedule page from it. Times in `daily` are 24h HHMM in the station time zone. Times in `desks` are 24h HH:MM UTC — AzuraCast remains a single station/single stream; `desks` is a display concept layered on top so the same Features/Playlist/Live shape appears timed to each region's evening.",
+  "$comment": "Source of truth for the OTW Radio grid. The sync service builds AzuraCast playlists from this file and the site renders its schedule page from it. Times in `daily` are 24h HHMM in the station time zone. Times in `desks` are 24h HH:MM in America/Los_Angeles (station home time zone) — AzuraCast remains a single station/single stream; `desks` is a display concept layered on top so the same Features/Playlist/Live shape appears timed to each region's evening.",
   "station": {
     "name": "OTW Radio",
     "shortcode": "otw_radio",
