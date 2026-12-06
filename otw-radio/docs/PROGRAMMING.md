@@ -30,6 +30,18 @@ If a feature or curator block runs short, or no episode file exists for the day,
 
 Real live shows (studio or venue) come in through AzuraCast's live DJ input (Streamers) and take over whatever is scheduled. Venue shows follow the LiveNation.tv rule: no replay unless the artist opts in.
 
+## Global desks (display model)
+
+The site shows a 3-column "desk" grid (Europe & Africa, Americas, Asia-Pacific) on `/schedule`. This is a display concept only — AzuraCast still runs ONE station and ONE stream. Each desk repeats the same Features -> Playlist -> Live shape at a different UTC anchor so Live lands in that region's evening:
+
+| Desk | Features (UTC) | Playlist (UTC) | Live (UTC) | Display timezone |
+| --- | --- | --- | --- | --- |
+| Europe & Africa | 13:00 | 15:00 | 18:00 | Europe/London |
+| Americas | 21:00 | 23:00 | 02:00 | America/New_York |
+| Asia-Pacific | 05:00 | 07:00 | 10:00 | Asia/Singapore |
+
+Defined in `config/schedule.json` under `desks`, mirrored in the site at `src/lib/desks.ts`. Host names there are placeholders pending real roster assignment via `user_profiles.azuracast_streamer_username`.
+
 ## Licensing rules that affect programming
 
 The US statutory webcasting license allows, in any 3 hours, no more than 3 songs from one album (2 back to back) and no more than 4 by one artist (3 back to back), and no advance list of which song plays when. Artist-focused hours (Guest Curator, Touring Artists, artist takeovers) need a direct license from that artist and label, or a mixed playlist that stays within the limits. Recordings of interviews need a guest release on file.

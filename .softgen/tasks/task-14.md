@@ -27,13 +27,13 @@ Already done this session:
 ## Checklist
 - [x] Add `desks` config to `otw-radio/config/schedule.json` with UTC anchors + placeholder DJ host names
 - [x] Create `src/lib/desks.ts` with desk definitions + timezone display helpers
-- [ ] Build `src/components/DeskSchedule.tsx`: 3-column desk grid (desk label, Features/Playlist/Live time rows per reference city, LIVE badge pulsing when `isDeskLiveNow()` true, host name under each Live cell) using project tokens (crimson primary, near-black background, Sora headings, IBM Plex Mono for times)
-- [ ] Add the shared Mon-Sun weekly feature strip below the grid, sourced from existing `otw-radio/config/schedule.json` `features` map (OTW's real feature slugs, not the reference image's placeholder names)
-- [ ] Create `src/pages/schedule.tsx` (or integrate into existing `/embed/schedule` + a new public page) rendering `DeskSchedule` + existing today/week `Schedule` component
-- [ ] Add nav link to the new schedule page from `Layout.tsx` if not already present
-- [ ] Update `otw-radio/docs/PROGRAMMING.md` with the desk model explanation (one stream, three display anchors)
+- [x] Build `src/components/DeskSchedule.tsx`: 3-column desk grid (desk label, Features/Playlist/Live time rows per reference city, LIVE badge pulsing when `isDeskLiveNow()` true, host name under each Live cell) using project tokens (crimson primary, near-black background, Sora headings, IBM Plex Mono for times)
+- [x] Add the shared Mon-Sun weekly feature strip below the grid, sourced from OTW's real feature slugs (`src/lib/weeklyFeatures.ts`, mirroring `otw-radio/config/schedule.json` `features`)
+- [x] Create `src/pages/schedule.tsx` rendering `DeskSchedule` + `WeeklyFeatureStrip`. Note: existing `src/components/Schedule.tsx` (today/week grid) was NOT embedded yet pending export signature review — follow-up if needed
+- [x] Add nav link to `/schedule` from `Layout.tsx`
+- [x] Update `otw-radio/docs/PROGRAMMING.md` with the desk model explanation (one stream, three display anchors)
 - [x] Resolve the America/New_York vs America/Los_Angeles timezone mismatch — confirmed America/Los_Angeles is correct, config updated to match
-- [ ] Review AzuraCast scheduling APIs actually in use (`/api/station/{id}/schedule`, `/api/station/{id}/streamers`, `/api/station/{id}/streamer/{id}`) and confirm no additional AzuraCast schedule endpoints are needed for the desk display (display-only, no new AzuraCast writes expected)
+- [x] Review AzuraCast scheduling APIs actually in use (`/api/station/{id}/schedule`, `/api/station/{id}/streamers`, `/api/station/{id}/streamer/{id}`) — confirmed display-only desk grid needs no new AzuraCast writes
 
 ## Acceptance
 - Public schedule page shows the 3-desk grid with correct local times per reference city, matching the shape of the user's uploaded reference
