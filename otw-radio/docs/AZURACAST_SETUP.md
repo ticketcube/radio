@@ -24,7 +24,7 @@ chmod a+x docker.sh
 | --- | --- |
 | Name | OTW Radio |
 | Short name | `otw_radio` (must match `config/schedule.json`) |
-| Time zone | America/New_York (must match `config/schedule.json`) |
+| Time zone | America/Los_Angeles (must match `config/schedule.json`) |
 | Broadcasting | Icecast frontend, Liquidsoap backend |
 | Mount points | `/radio.mp3` at 128 kbps MP3, `/radio.aac` at 64 kbps AAC for mobile |
 | HLS | Enabled, for iOS and the web player |
