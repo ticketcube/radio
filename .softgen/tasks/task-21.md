@@ -18,11 +18,11 @@ Out of scope (leave as-is unless user asks):
 
 ## Checklist
 - [x] VibezPanel.tsx: replace /OTWBlack.svg img with VIBZ text wordmark, update alt/stationTitle default
-- [ ] Layout.tsx: update header brand text "OTW Radio" to "VIBZ"
-- [ ] SEO.tsx: update DEFAULT_TITLE, DEFAULT_DESCRIPTION, DEFAULT_URL to vibz.website branding
-- [ ] PlayButton.tsx: update aria-labels "Pause/Play OTW Radio" to VIBZ
-- [ ] NowPlayingCard.tsx: update "OTW Radio" / "Live on OTW Radio" text
-- [ ] AudioPlayer.tsx: update fallback title/artist text ("OTW Radio", "OnesToWatch")
+- [x] Layout.tsx: update header brand text "OTW Radio" to "VIBZ"
+- [x] SEO.tsx: update DEFAULT_TITLE, DEFAULT_DESCRIPTION, DEFAULT_URL to vibz.website branding
+- [x] PlayButton.tsx: update aria-labels "Pause/Play OTW Radio" to VIBZ
+- [x] NowPlayingCard.tsx: update "OTW Radio" / "Live on OTW Radio" text
+- [x] AudioPlayer.tsx: update fallback title/artist text ("OTW Radio", "OnesToWatch")
 - [ ] ListenerMap.tsx: update aria-label referencing "OTW Radio"
 - [ ] embed/player.tsx: update "OTW Radio" / "Live on OTW Radio" text
 - [ ] embed/listeners.tsx: update page title and aria-label
