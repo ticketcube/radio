@@ -335,7 +335,7 @@ export function VibezPanel({
             className="w-full flex items-center justify-center gap-2 pt-1 flex-wrap cursor-pointer group"
           >
             <span className="font-sans font-bold text-foreground text-sm group-hover:text-primary transition-colors">
-              Upcoming Vibez
+              OnesToWatch
             </span>
             <span className="font-sans text-muted text-sm">brought to you by</span>
             <span className="font-mono font-bold text-foreground text-xs uppercase tracking-wide border border-border rounded px-2.5 py-1 group-hover:border-primary transition-colors">
