@@ -110,13 +110,13 @@ export function AudioPlayer() {
       <div className="relative aspect-square">
         <img
           src={albumArt}
-          alt={song?.title || "OTW Radio"}
+          alt={song?.title || "VIBZ"}
           className="w-full h-full object-cover"
         />
         <div className="absolute top-4 left-4 right-4 flex items-start justify-between">
           <div className="text-white">
-            <p className="text-sm font-medium opacity-90">OnesToWatch</p>
-            <p className="text-xs opacity-70">#NowWatching</p>
+            <p className="text-sm font-medium opacity-90">VIBZ</p>
+            <p className="text-xs opacity-70">#NowVibing</p>
           </div>
           <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
             <div className="w-6 h-6 bg-black rounded-full" />
@@ -145,10 +145,10 @@ export function AudioPlayer() {
                 )}
               </div>
               <h2 className="text-2xl font-bold text-white">
-                {song?.title || "OTW Radio"}
+                {song?.title || "VIBZ"}
               </h2>
               <p className="text-muted-foreground">
-                {song?.artist || "OnesToWatch"}
+                {song?.artist || "VIBZ"}
               </p>
             </>
           )}

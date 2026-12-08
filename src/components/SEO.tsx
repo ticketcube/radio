@@ -7,10 +7,10 @@ export interface SEOProps {
   url?: string;
 }
 
-const DEFAULT_TITLE = "OTW Radio";
-const DEFAULT_DESCRIPTION = "OTW Radio is the always-on home for the Ones To Watch roster, a 24/7 audio-first internet station.";
+const DEFAULT_TITLE = "VIBZ";
+const DEFAULT_DESCRIPTION = "VIBZ is the always-on live internet radio station — a 24/7 audio-first home for new music and live sets.";
 const DEFAULT_IMAGE = "/OTWCOLOR_copy.png";
-const DEFAULT_URL = "https://radio.onestowatch.live";
+const DEFAULT_URL = "https://vibz.website";
 
 export function SEOElements({ title, description, image, url }: SEOProps) {
   const metaTitle = title || DEFAULT_TITLE;

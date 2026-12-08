@@ -90,7 +90,7 @@ export function VibezPanel({
   isLive: isLiveProp,
   liveTitle: liveTitleProp,
   myCity: myCityProp,
-  stationTitle = "OTW Playlist",
+  stationTitle = "VIBZ Playlist",
   forceSize = "auto",
   className,
   isPlaying = false,
@@ -281,11 +281,9 @@ export function VibezPanel({
         <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border/60">
           <div className="flex flex-col gap-1 min-w-0 flex-1">
             <div className="flex items-center gap-2 min-w-0">
-              <img
-                src="/OTWBlack.svg"
-                alt="OTW Radio"
-                className="h-6 w-auto object-contain shrink-0"
-              />
+              <span className="font-sans font-black text-foreground text-lg tracking-tight shrink-0">
+                VIBZ
+              </span>
               <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
                 {liveStatus.isLive ? "Live" : "On Air"}
               </span>

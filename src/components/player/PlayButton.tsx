@@ -18,7 +18,7 @@ export function PlayButton({ state, onClick, disabled, className }: PlayButtonPr
       type="button"
       onClick={onClick}
       disabled={disabled || isLoading}
-      aria-label={isPlaying ? "Pause OTW Radio" : "Play OTW Radio"}
+      aria-label={isPlaying ? "Pause VIBZ" : "Play VIBZ"}
       className={`relative shrink-0 h-14 w-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center transition-transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${className ?? ""}`}
     >
       {!isPlaying && !isLoading && (

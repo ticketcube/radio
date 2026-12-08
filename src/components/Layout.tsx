@@ -21,7 +21,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <div className="container flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-display font-bold text-lg">
             <Radio className="w-6 h-6 text-primary" />
-            OTW Radio
+            VIBZ
           </Link>
           <nav className="flex items-center gap-6">
             <Link href="/schedule" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">

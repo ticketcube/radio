@@ -38,7 +38,7 @@ export function NowPlayingCard({
       <div className="flex-1 min-w-0">
         {loadError ? (
           <>
-            <div className={`font-semibold text-foreground ${compact ? "text-xs" : "text-sm"}`}>OTW Radio</div>
+            <div className={`font-semibold text-foreground ${compact ? "text-xs" : "text-sm"}`}>VIBZ</div>
             <div className={`text-muted ${compact ? "text-[10px]" : "text-xs"}`}>Connecting...</div>
           </>
         ) : song ? (
@@ -57,7 +57,7 @@ export function NowPlayingCard({
                 <div className={`font-semibold text-foreground truncate ${compact ? "text-xs" : "text-sm"}`}>
                   {streamerName}
                 </div>
-                <div className={`text-muted truncate ${compact ? "text-[10px]" : "text-xs"}`}>Live on OTW Radio</div>
+                <div className={`text-muted truncate ${compact ? "text-[10px]" : "text-xs"}`}>Live on VIBZ</div>
               </>
             ) : (
               <>
