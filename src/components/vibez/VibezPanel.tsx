@@ -339,7 +339,7 @@ export function VibezPanel({
             </span>
             <span className="font-sans text-muted text-sm">brought to you by</span>
             <span className="font-mono font-bold text-foreground text-xs uppercase tracking-wide border border-border rounded px-2.5 py-1 group-hover:border-primary transition-colors">
-              {data.live?.sponsor || "SPONSOR"}
+              {data.live?.sponsor || "OnesToWatch"}
             </span>
             <ChevronDown
               className={`h-4 w-4 text-muted transition-transform duration-200 ${showSchedule ? "rotate-180" : ""}`}
