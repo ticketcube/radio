@@ -179,7 +179,7 @@ export default function PlaylistEditor() {
       type: "station",
       exported_at: new Date().toISOString(),
       station: {
-        name: "OTW Radio",
+        name: "VIBZ",
         timezone: "America/Los_Angeles",
         requests_only_via_playlists: false,
         backend_config: {
@@ -202,7 +202,7 @@ export default function PlaylistEditor() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `otw-radio-playlists-${new Date().toISOString().split("T")[0]}.json`;
+    a.download = `vibz-playlists-${new Date().toISOString().split("T")[0]}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

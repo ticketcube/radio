@@ -23,15 +23,15 @@ Out of scope (leave as-is unless user asks):
 - [x] PlayButton.tsx: update aria-labels "Pause/Play OTW Radio" to VIBZ
 - [x] NowPlayingCard.tsx: update "OTW Radio" / "Live on OTW Radio" text
 - [x] AudioPlayer.tsx: update fallback title/artist text ("OTW Radio", "OnesToWatch")
-- [ ] ListenerMap.tsx: update aria-label referencing "OTW Radio"
-- [ ] embed/player.tsx: update "OTW Radio" / "Live on OTW Radio" text
-- [ ] embed/listeners.tsx: update page title and aria-label
-- [ ] pages/schedule.tsx: update SEO title/description and body copy referencing OTW Radio
-- [ ] auth/login.tsx: update "OTW Radio Staff Login" title and email placeholder
-- [ ] admin/users.tsx: update copy referencing OTW Radio
-- [ ] admin/playlist-editor.tsx: update default playlist name "OTW Radio"
-- [ ] api/now-playing.ts: update fallback title/artist/name strings
-- [ ] .softgen/project.md: update title/vision to reflect VIBZ rebrand and vibz.website domain
+- [x] ListenerMap.tsx: update aria-label referencing "OTW Radio"
+- [x] embed/player.tsx: update "OTW Radio" / "Live on OTW Radio" text
+- [x] embed/listeners.tsx: update page title and aria-label
+- [x] pages/schedule.tsx: update SEO title/description and body copy referencing OTW Radio
+- [x] auth/login.tsx: update "OTW Radio Staff Login" title and email placeholder
+- [x] admin/users.tsx: update copy referencing OTW Radio
+- [x] admin/playlist-editor.tsx: update default playlist name "OTW Radio"
+- [x] api/now-playing.ts: update fallback title/artist/name strings
+- [x] .softgen/project.md: update title/vision to reflect VIBZ rebrand and vibz.website domain
 
 ## Acceptance
 - No visible "OTW Radio" or OTW logo text remains on the live player, schedule, embeds, or login screen — all read "VIBZ"
