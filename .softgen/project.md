@@ -1,6 +1,5 @@
-
 ---
-title: OTW Radio Web Player
+title: VIBZ Radio Web Player
 status: in_progress
 priority: urgent
 type: feature
@@ -10,7 +9,7 @@ created_at: 2026-10-30T04:41:00Z
 ---
 
 ## Vision
-OTW Radio is the always-on home for the Ones To Watch roster. A 24/7 audio-first internet station with a dedicated web player, programming grid, and dynamic video integration for live artist premieres and venue shows.
+VIBZ (vibz.website) is an always-on, audio-first internet radio station. A 24/7 live stream with a dedicated web player, programming grid, and dynamic video integration for live artist premieres and venue shows.
 
 ## Design
 Style: Premium, live-event, music-forward.

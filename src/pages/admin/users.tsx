@@ -106,7 +106,7 @@ export default function UsersManagement() {
               </Link>
               <h1 className="text-4xl font-bold">User Management</h1>
               <p className="text-muted-foreground mt-2">
-                Manage admins and OTW Radio users (DJs, staff, podcast creators)
+                Manage admins and VIBZ users (DJs, staff, podcast creators)
               </p>
             </div>
             <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
@@ -121,7 +121,7 @@ export default function UsersManagement() {
                   <DialogHeader>
                     <DialogTitle>Create New User</DialogTitle>
                     <DialogDescription>
-                      Add a new staff member, DJ, or podcast creator to OTW Radio
+                      Add a new staff member, DJ, or podcast creator to VIBZ
                     </DialogDescription>
                   </DialogHeader>
                   <div className="space-y-4 py-4">
@@ -130,7 +130,7 @@ export default function UsersManagement() {
                       <Input
                         id="email"
                         type="email"
-                        placeholder="user@onestowatch.com"
+                        placeholder="user@vibz.website"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         required
