@@ -1,6 +1,6 @@
 ---
 title: VIBZ Rebrand
-status: in_progress
+status: done
 priority: urgent
 type: chore
 tags: [rebrand, branding]
