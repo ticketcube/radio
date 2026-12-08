@@ -78,8 +78,8 @@ export default async function handler(
       station: stationData.station,
       now_playing: {
         song: {
-          title: stationData.now_playing.song.title || "OTW Radio",
-          artist: stationData.now_playing.song.artist || "OnesToWatch",
+          title: stationData.now_playing.song.title || "VIBZ",
+          artist: stationData.now_playing.song.artist || "VIBZ",
           album: stationData.now_playing.song.album,
           art: stationData.now_playing.song.art || "/OTWCOLOR_copy.png"
         }
@@ -101,13 +101,13 @@ export default async function handler(
     
     res.status(200).json({
       station: {
-        name: "OTW Radio",
+        name: "VIBZ",
         shortcode: "otw_radio"
       },
       now_playing: {
         song: {
-          title: "OTW Radio",
-          artist: "OnesToWatch",
+          title: "VIBZ",
+          artist: "VIBZ",
           art: "/OTWCOLOR_copy.png"
         }
       },

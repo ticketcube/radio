@@ -172,7 +172,7 @@ export function ListenerMap({ flashColor, compact }: ListenerMapProps) {
           viewBox={`0 0 ${COLS} ${ROWS}`}
           className={`block ${compact ? "w-full h-full max-h-[160px] object-contain" : "w-full h-auto"}`}
           role="img"
-          aria-label={mode === "listeners" ? `${total} people listening to OTW Radio right now` : "Upcoming shows map"}
+          aria-label={mode === "listeners" ? `${total} people listening to VIBZ right now` : "Upcoming shows map"}
         >
           <LandDots
             color={aggregateColor}

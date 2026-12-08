@@ -88,7 +88,7 @@ export default function EmbedListeners() {
   return (
     <>
       <Head>
-        <title>OTW Radio listeners</title>
+        <title>VIBZ listeners</title>
         <meta name="robots" content="noindex" />
       </Head>
       <div className={transparent ? "p-0" : "bg-background p-3"}>
@@ -110,7 +110,7 @@ export default function EmbedListeners() {
             viewBox={`0 0 ${COLS} ${ROWS}`}
             className="w-full h-auto block"
             role="img"
-            aria-label={`${total} people listening to OTW Radio right now`}
+            aria-label={`${total} people listening to VIBZ right now`}
           >
             <LandDots />
             {data?.spots.map((s) => {

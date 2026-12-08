@@ -162,7 +162,7 @@ export default function EmbedPlayer() {
             {loadError ? (
               <>
                 <div className="font-semibold text-foreground text-sm">
-                  OTW Radio
+                  VIBZ
                 </div>
                 <div className="text-muted text-xs">
                   Connecting...
@@ -181,7 +181,7 @@ export default function EmbedPlayer() {
                       {streamerName}
                     </div>
                     <div className="text-muted text-xs truncate">
-                      Live on OTW Radio
+                      Live on VIBZ
                     </div>
                   </>
                 ) : (

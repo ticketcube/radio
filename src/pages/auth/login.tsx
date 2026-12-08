@@ -46,7 +46,7 @@ export default function LoginPage() {
     <div className="flex items-center justify-center min-h-screen bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl font-bold">OTW Radio Staff Login</CardTitle>
+          <CardTitle className="text-2xl font-bold">VIBZ Staff Login</CardTitle>
           <CardDescription>
             Enter your credentials to access the admin panel
           </CardDescription>
@@ -63,7 +63,7 @@ export default function LoginPage() {
               <Input
                 id="email"
                 type="email"
-                placeholder="you@onestowatch.com"
+                placeholder="you@vibz.website"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
