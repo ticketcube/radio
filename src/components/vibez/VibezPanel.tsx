@@ -289,10 +289,12 @@ export function VibezPanel({
               <span className="shrink-0 bg-primary text-primary-foreground font-mono text-[10px] font-bold uppercase tracking-wide rounded px-2 py-1">
                 {liveStatus.isLive ? "Live" : "On Air"}
               </span>
+              {liveStatus.isLive && liveStatus.title && (
+                <span className="font-sans font-semibold text-foreground text-sm truncate min-w-0">
+                  {liveStatus.title}
+                </span>
+              )}
               {isPlaying && <EqualizerBars />}
-            </div>
-            <div className="flex items-baseline gap-2 min-w-0">
-             
             </div>
           </div>
           <div className="flex flex-col items-center gap-1 shrink-0">
